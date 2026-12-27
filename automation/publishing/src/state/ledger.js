@@ -142,6 +142,23 @@ class Ledger {
     return record;
   }
 
+  /**
+   * Close runs whose process died before recording an outcome. Only call while
+   * holding the publish lock: that is what proves no other run is alive.
+   */
+  async failAbandonedRuns() {
+    await this.mutate((state) => {
+      for (const run of state.runs) {
+        if (run.status !== RUN_STATUS.RUNNING) continue;
+        const failed = Object.values(run.stages).find((s) => s.status === STAGE_STATUS.FAILED);
+        run.status = RUN_STATUS.FAILED;
+        run.error = failed?.error || 'Run ended without recording an outcome';
+        run.completedAt = run.updatedAt;
+      }
+      return state;
+    });
+  }
+
   async updateRun(runId, patch) {
     let updated = null;
     await this.mutate((state) => {
