@@ -410,7 +410,7 @@ class Pipeline {
     });
     this.saveArtifact(run.runId, 'localized_metadata', localized.bundle);
 
-    const branch = `automation/blog-${metadata.date}-${metadata.slug}`.slice(0, 100);
+    const branch = gitOps.contentBranchName(metadata.date, metadata.slug);
     const cwd = cfg.repoRoot;
     await gitOps.configureIdentity(cwd, {
       name: cfg.git.authorName,

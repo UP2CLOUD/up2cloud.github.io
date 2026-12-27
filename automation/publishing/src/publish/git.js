@@ -129,7 +129,8 @@ async function pushBranch(cwd, branch, { token, retries = 4 } = {}) {
 
 /** Minimal GitHub REST helper — avoids adding an SDK dependency. */
 async function github(pathname, { token, method = 'GET', body, fetchImpl = globalThis.fetch } = {}) {
-  const res = await fetchImpl(`https://api.github.com${pathname}`, {
+  const apiUrl = process.env.GITHUB_API_URL || 'https://api.github.com';
+  const res = await fetchImpl(`${apiUrl}${pathname}`, {
     method,
     headers: {
       authorization: `Bearer ${token}`,
@@ -173,6 +174,66 @@ async function openPullRequest({ repository, branch, baseBranch, title, body, to
     body: { title, body, head: branch, base: baseBranch, draft: false },
   });
   return { number: pr.number, url: pr.html_url, created: true };
+}
+
+const CONTENT_BRANCH_PREFIX = 'automation/blog-';
+
+function contentBranchName(date, slug) {
+  return `${CONTENT_BRANCH_PREFIX}${date}-${slug}`.slice(0, 100);
+}
+
+/**
+ * Find the draft that must be dealt with before a new article is generated:
+ * an open content PR, or the newest content branch if it never got a PR.
+ * Older orphan branches are ignored: they are near-duplicates of the newest.
+ */
+async function findPendingDraft({ repository, publishedSlugs, token, fetchImpl }) {
+  const [owner, repo] = repository.split('/');
+  const base = `/repos/${owner}/${repo}`;
+
+  const open = await github(`${base}/pulls?state=open&per_page=100`, { token, fetchImpl });
+  // The repo is public: a fork's branch name must not be able to stall us.
+  const pr = open.find(
+    (p) => p.head.repo?.full_name === repository && p.head.ref.startsWith(CONTENT_BRANCH_PREFIX),
+  );
+  if (pr) return { branch: pr.head.ref, prNumber: pr.number, prUrl: pr.html_url };
+
+  const refs = await github(`${base}/git/matching-refs/heads/${CONTENT_BRANCH_PREFIX}`, { token, fetchImpl });
+  const newest = refs
+    .map((r) => ({ branch: r.ref.replace('refs/heads/', ''), sha: r.object.sha }))
+    .sort((a, b) => (a.branch < b.branch ? 1 : -1))[0];
+  if (!newest) return null;
+
+  const date = newest.branch.slice(CONTENT_BRANCH_PREFIX.length).slice(0, 10);
+  if (publishedSlugs.some((slug) => contentBranchName(date, slug) === newest.branch)) return null;
+
+  const past = await github(
+    `${base}/pulls?head=${owner}:${encodeURIComponent(newest.branch)}&state=all`,
+    { token, fetchImpl },
+  );
+  if (past.length) return null;
+
+  const { commit } = await github(`${base}/commits/${newest.sha}`, { token, fetchImpl });
+  return { ...newest, prNumber: null, message: commit.message };
+}
+
+/**
+ * GITHUB_TOKEN cannot read the "Allow GitHub Actions to create and approve
+ * pull requests" setting, so ask for a PR that can never exist (base → base):
+ * 403 means creation is blocked, 422 means only the empty diff was refused.
+ */
+async function assertCanCreatePullRequests({ repository, baseBranch, token, fetchImpl }) {
+  const [owner, repo] = repository.split('/');
+  try {
+    await github(`/repos/${owner}/${repo}/pulls`, {
+      token,
+      method: 'POST',
+      fetchImpl,
+      body: { title: 'autopublish preflight', head: baseBranch, base: baseBranch },
+    });
+  } catch (err) {
+    if (err.code !== 422) throw err;
+  }
 }
 
 /**
@@ -240,6 +301,9 @@ module.exports = {
   commitPaths,
   pushBranch,
   openPullRequest,
+  contentBranchName,
+  findPendingDraft,
+  assertCanCreatePullRequests,
   waitForChecks,
   mergePullRequest,
   github,

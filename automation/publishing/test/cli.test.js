@@ -5,7 +5,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { execFileSync } = require('node:child_process');
+const http = require('node:http');
+const { execFile, execFileSync } = require('node:child_process');
 
 const { requiredCapabilitiesForMode, MODES } = require('../src/config');
 
@@ -26,6 +27,7 @@ function runCli(argv, env = {}) {
       PATH: process.env.PATH,
       HOME: process.env.HOME,
       STATE_FILE_PATH: path.join(stateDir, 'ledger.json'),
+      GITHUB_API_URL: 'http://127.0.0.1:1',
       GITHUB_OUTPUT: githubOutput,
       ...env,
     },
@@ -221,6 +223,130 @@ test('--help exits 0', () => {
 
 test('an unknown command exits 2', () => {
   assert.equal(runCli(['frobnicate']).code, 2);
+});
+
+// ── GitHub preflight and run outcome ──────────────────────────────────────
+
+const PR_BLOCKED = [403, { message: 'GitHub Actions is not permitted to create or approve pull requests.' }];
+const ORPHAN = 'automation/blog-2026-09-09-orphan-draft';
+const ORPHAN_REFS = [
+  { ref: 'refs/heads/automation/blog-2026-09-08-older-draft', object: { sha: 'old' } },
+  { ref: `refs/heads/${ORPHAN}`, object: { sha: 'new' } },
+];
+
+/** Run a draft publish against fake GitHub and model servers, recording calls. */
+async function publishAgainst({ open = [], refs = [], past = [], createPr, runs = [], args = [] }) {
+  const calls = { model: 0, prs: [] };
+  const server = http.createServer((req, res) => {
+    let raw = '';
+    req.on('data', (c) => (raw += c));
+    req.on('end', () => {
+      const reply = (status, body) => {
+        res.writeHead(status, { 'content-type': 'application/json' });
+        res.end(JSON.stringify(body));
+      };
+      if (!req.url.startsWith('/repos/')) {
+        calls.model += 1;
+        return reply(400, { error: { message: 'model stub' } });
+      }
+      if (req.method === 'POST') {
+        calls.prs.push(JSON.parse(raw));
+        return reply(...createPr);
+      }
+      if (req.url.includes('/git/matching-refs/')) return reply(200, refs);
+      if (req.url.includes('/commits/')) return reply(200, { commit: { message: 'content: Orphan\n\nRun: r1.' } });
+      if (req.url.includes('state=all')) return reply(200, past);
+      return reply(200, req.url.includes('head=') ? [] : open);
+    });
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const url = `http://127.0.0.1:${server.address().port}`;
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'autopub-gh-')), 'ledger.json');
+  if (runs.length) {
+    fs.writeFileSync(
+      file,
+      JSON.stringify({ version: 1, lastSuccessfulPublicationAt: null, lock: null, runs, publications: [] }),
+    );
+  }
+  const result = await new Promise((resolve) => {
+    execFile(
+      process.execPath,
+      [CLI, 'publish', '--mode', 'draft', ...args],
+      {
+        env: {
+          PATH: process.env.PATH,
+          STATE_FILE_PATH: file,
+          GITHUB_API_URL: url,
+          GITHUB_REPOSITORY: 'acme/site',
+          GITHUB_TOKEN: 'ghp_test',
+          GROQ_API_KEY: 'gsk_test-key',
+          GROQ_BASE_URL: url,
+          GROQ_MAX_RETRIES: '0',
+        },
+      },
+      (err, stdout, stderr) => resolve({ code: err ? err.code : 0, output: `${stdout}${stderr}` }),
+    );
+  });
+  server.closeAllConnections();
+  server.close();
+  const ledger = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+  return { ...result, calls, ledger };
+}
+
+test('blocked PR creation exits 2 before any model call or ledger write', async () => {
+  const r = await publishAgainst({ createPr: PR_BLOCKED });
+  assert.equal(r.code, 2, r.output);
+  assert.match(r.output, /acme\/site\/settings\/actions/);
+  assert.equal(r.calls.model, 0);
+  assert.equal(r.ledger, null);
+});
+
+test('blocked PR creation is also caught when a draft branch is waiting', async () => {
+  const r = await publishAgainst({ refs: ORPHAN_REFS, createPr: PR_BLOCKED });
+  assert.equal(r.code, 2, r.output);
+  assert.equal(r.calls.model, 0);
+});
+
+test('an open content PR stops the run cleanly, even with --force', async () => {
+  const open = [{ number: 7, html_url: 'u', head: { ref: ORPHAN, repo: { full_name: 'acme/site' } } }];
+  const r = await publishAgainst({ open, args: ['--force'] });
+  assert.equal(r.code, 0, r.output);
+  assert.deepEqual(r.calls, { model: 0, prs: [] });
+});
+
+test('the newest orphan draft gets its PR instead of a new article', async () => {
+  const r = await publishAgainst({ refs: ORPHAN_REFS, createPr: [201, { number: 8, html_url: 'u' }] });
+  assert.equal(r.code, 0, r.output);
+  assert.equal(r.calls.model, 0);
+  assert.equal(r.calls.prs.length, 1);
+  assert.equal(r.calls.prs[0].head, ORPHAN);
+  assert.equal(r.calls.prs[0].title, 'content: Orphan');
+});
+
+test('a closed draft or a fork PR does not block, and a failed run is recorded as failed', async () => {
+  const fork = [{ number: 9, html_url: 'u', head: { ref: ORPHAN, repo: { full_name: 'evil/site' } } }];
+  const stale = {
+    runId: 'run_stale',
+    status: 'running',
+    updatedAt: '2026-09-09T02:00:00.000Z',
+    completedAt: null,
+    stages: { research: { status: 'failed', error: 'Groq API 402' } },
+  };
+  const r = await publishAgainst({
+    open: fork,
+    refs: ORPHAN_REFS,
+    past: [{ number: 5 }],
+    createPr: [422, { message: 'No commits between main and main' }],
+    runs: [stale],
+  });
+  assert.equal(r.code, 1, r.output);
+  assert.ok(r.calls.model > 0, 'generation should have started');
+  const [current, old] = r.ledger.runs;
+  assert.equal(current.status, 'failed');
+  assert.ok(current.error && current.completedAt);
+  assert.equal(old.status, 'failed');
+  assert.equal(old.error, 'Groq API 402');
+  assert.equal(old.completedAt, '2026-09-09T02:00:00.000Z');
 });
 
 // ── Secrets must never reach the logs ─────────────────────────────────────
