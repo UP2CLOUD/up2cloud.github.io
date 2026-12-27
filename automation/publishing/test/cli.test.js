@@ -73,24 +73,23 @@ test('a dry run does not require LinkedIn or git credentials', () => {
 
 // ── Workflow configuration check ─────────────────────────────────────────
 
-test('a scheduled auto run skips cleanly when LinkedIn is not configured', () => {
-  const r = runCli(['check-config', '--mode', 'auto', '--trigger', 'schedule'], {
-    GEMINI_API_KEY: 'test-key',
-    GITHUB_TOKEN: 'ghp_test',
+for (const trigger of ['schedule', 'workflow_dispatch']) {
+  test(`check-config (${trigger}) lets auto continue as draft without LinkedIn, and says so`, () => {
+    const r = runCli(['check-config', '--mode', 'auto', '--trigger', trigger], {
+      GEMINI_API_KEY: 'test-key',
+      GITHUB_TOKEN: 'ghp_test',
+      GITHUB_ACTIONS: 'true',
+    });
+    assert.equal(r.code, 0, `stderr: ${r.stderr}`);
+    assert.match(r.githubOutput, /^skip=false$/m);
+    assert.match(r.stdout, /^::warning .*LINKEDIN_ACCESS_TOKEN/m);
   });
+}
+
+test('a scheduled run without a model provider still skips cleanly', () => {
+  const r = runCli(['check-config', '--mode', 'auto', '--trigger', 'schedule'], { GITHUB_TOKEN: 'ghp_test' });
   assert.equal(r.code, 0, `stderr: ${r.stderr}`);
   assert.match(r.githubOutput, /^skip=true$/m);
-  assert.match(`${r.stdout}${r.stderr}`, /LINKEDIN_ACCESS_TOKEN/);
-});
-
-test('a manual auto run fails loudly when LinkedIn is not configured', () => {
-  const r = runCli(['check-config', '--mode', 'auto', '--trigger', 'workflow_dispatch'], {
-    GEMINI_API_KEY: 'test-key',
-    GITHUB_TOKEN: 'ghp_test',
-  });
-  assert.equal(r.code, 2);
-  assert.doesNotMatch(r.githubOutput, /^skip=true$/m);
-  assert.match(`${r.stdout}${r.stderr}`, /LINKEDIN_ACCESS_TOKEN/);
 });
 
 test('a fully configured scheduled auto run continues to publishing', () => {
@@ -133,45 +132,16 @@ test('missing credentials exit 2 (misconfiguration), not 1 (retryable failure)',
   assert.equal(r.code, 2, `stderr: ${r.stderr}`);
 });
 
-test('auto mode refuses to start without a LinkedIn token', () => {
-  // Catching this up front is the difference between "no article" and "an
-  // article published with no promotion and a burnt weekly slot".
-  const r = runCli(['publish', '--mode', 'auto'], {
-    GEMINI_API_KEY: 'test-key',
-    GITHUB_TOKEN: 'ghp_test',
+for (const trigger of ['schedule', 'workflow_dispatch']) {
+  test(`publish (${trigger}) degrades auto to draft when LinkedIn is unconfigured`, () => {
+    const r = runCli(['publish', '--mode', 'auto', '--trigger', trigger], {
+      GEMINI_API_KEY: 'test-key',
+      GITHUB_TOKEN: 'ghp_test',
+    });
+    assert.notEqual(r.code, 2, 'must not exit as misconfiguration');
+    assert.match(`${r.stdout}${r.stderr}`, /degrading this run from auto to draft/);
   });
-  assert.equal(r.code, 2);
-  assert.match(`${r.stdout}${r.stderr}`, /LINKEDIN_ACCESS_TOKEN/);
-});
-
-test('a SCHEDULED auto run degrades to draft when LinkedIn is unconfigured', () => {
-  // While the Community Management API approval is pending, `auto` with no
-  // token is the expected state. Failing the cron over it would keep this
-  // workflow permanently red, which is how a real failure gets ignored.
-  // The degrade decision happens before any model call, so point the client at
-  // a dead port and cap retries: this asserts the branch, not the pipeline,
-  // and keeps the suite fast and offline.
-  const r = runCli(['publish', '--mode', 'auto', '--trigger', 'schedule'], {
-    GEMINI_API_KEY: 'test-key',
-    GITHUB_TOKEN: 'ghp_test',
-    GEMINI_BASE_URL: 'http://127.0.0.1:1',
-    GEMINI_MAX_RETRIES: '1',
-  });
-  const all = `${r.stdout}${r.stderr}`;
-  assert.notEqual(r.code, 2, 'must not exit as misconfiguration');
-  assert.match(all, /degrading this scheduled run to draft/);
-});
-
-test('a MANUAL auto run still fails hard when LinkedIn is unconfigured', () => {
-  // Someone clicked "Run workflow" asking for a LinkedIn post; silently
-  // downgrading would leave them wondering why nothing was posted.
-  const r = runCli(['publish', '--mode', 'auto', '--trigger', 'workflow_dispatch'], {
-    GEMINI_API_KEY: 'test-key',
-    GITHUB_TOKEN: 'ghp_test',
-  });
-  assert.equal(r.code, 2);
-  assert.match(`${r.stdout}${r.stderr}`, /LINKEDIN_ACCESS_TOKEN/);
-});
+}
 
 test('a scheduled auto run with LinkedIn configured is NOT degraded', () => {
   const r = runCli(['publish', '--mode', 'auto', '--trigger', 'schedule'], {
@@ -182,7 +152,7 @@ test('a scheduled auto run with LinkedIn configured is NOT degraded', () => {
     GEMINI_BASE_URL: 'http://127.0.0.1:1',
     GEMINI_MAX_RETRIES: '1',
   });
-  assert.equal(/degrading this scheduled run to draft/.test(`${r.stdout}${r.stderr}`), false);
+  assert.equal(/degrading this run from auto to draft/.test(`${r.stdout}${r.stderr}`), false);
 });
 
 test('the default publish interval is the 48h cadence', () => {
