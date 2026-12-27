@@ -34,6 +34,7 @@ test('returns the post URN from the x-restli-id header', async () => {
   const client = new LinkedInClient(baseConfig, {
     fetchImpl: async () => mockResponse({ status: 201, headers: { 'x-restli-id': 'urn:li:share:7123' } }),
     sleepImpl: noSleep,
+    clock: () => NOW,
   });
   const r = await client.createPost({ commentary: 'hello', articleUrl: 'https://up2cloud.tech/blog/x/' });
   assert.equal(r.urn, 'urn:li:share:7123');
@@ -45,6 +46,7 @@ test('a 2xx WITHOUT a URN is treated as failure, not success', async () => {
   const client = new LinkedInClient(baseConfig, {
     fetchImpl: async () => mockResponse({ status: 201, body: '' }),
     sleepImpl: noSleep,
+    clock: () => NOW,
   });
   await assert.rejects(
     () => client.createPost({ commentary: 'hello' }),
@@ -61,6 +63,7 @@ test('retries on 429 then succeeds', async () => {
       return mockResponse({ status: 201, headers: { 'x-restli-id': 'urn:li:share:999' } });
     },
     sleepImpl: noSleep,
+    clock: () => NOW,
   });
   const r = await client.createPost({ commentary: 'hi' });
   assert.equal(r.urn, 'urn:li:share:999');
@@ -76,6 +79,7 @@ test('retries on 5xx and gives up after maxRetries', async () => {
       return mockResponse({ status: 503, body: 'unavailable' });
     },
     sleepImpl: noSleep,
+    clock: () => NOW,
   });
   await assert.rejects(() => client.createPost({ commentary: 'hi' }), /503/);
   assert.equal(calls, 3, 'initial attempt + 2 retries');
@@ -89,6 +93,7 @@ test('401 is not retried and reports reauthorization', async () => {
       return mockResponse({ status: 401, body: 'invalid token' });
     },
     sleepImpl: noSleep,
+    clock: () => NOW,
   });
   await assert.rejects(() => client.createPost({ commentary: 'hi' }), /Reauthorization required/);
   assert.equal(calls, 1, '401 must not be retried');
@@ -98,6 +103,7 @@ test('403 is not retried and names the likely scope problem', async () => {
   const client = new LinkedInClient(baseConfig, {
     fetchImpl: async () => mockResponse({ status: 403, body: 'forbidden' }),
     sleepImpl: noSleep,
+    clock: () => NOW,
   });
   await assert.rejects(() => client.createPost({ commentary: 'hi' }), /w_organization_social/);
 });
@@ -127,6 +133,7 @@ test('the idempotency key is sent so a retry cannot double-post', async () => {
       return mockResponse({ status: 201, headers: { 'x-restli-id': 'urn:li:share:1' } });
     },
     sleepImpl: noSleep,
+    clock: () => NOW,
   });
   await client.createPost({ commentary: 'hi', idempotencyKey: 'up2cloud-my-slug' });
   assert.equal(seenHeader, 'up2cloud-my-slug');
@@ -140,6 +147,7 @@ test('posts with the configured organization URN as author', async () => {
       return mockResponse({ status: 201, headers: { 'x-restli-id': 'urn:li:share:1' } });
     },
     sleepImpl: noSleep,
+    clock: () => NOW,
   });
   await client.createPost({ commentary: 'hi', articleUrl: 'https://up2cloud.tech/blog/x/' });
   assert.equal(payload.author, 'urn:li:organization:12345678');

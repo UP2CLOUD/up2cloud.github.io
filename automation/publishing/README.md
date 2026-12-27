@@ -88,6 +88,19 @@ Each stage records its result in the ledger before the next starts. A retry
 (`--resume <runId>`) skips completed stages, so a LinkedIn 503 does not
 regenerate — or re-publish — the article.
 
+### GitHub preflight
+
+Before any model call, every mode except `dry-run` checks that a new article can
+be delivered:
+
+- An open `automation/blog-*` PR stops the run cleanly (exit `0`) until it is
+  merged or closed. `--force` does not bypass this.
+- If the newest `automation/blog-*` branch never got a PR, the run opens that PR
+  instead of generating another article.
+- If GitHub Actions may not create PRs, the run exits `2`. Fix it under
+  **Settings → Actions → General → Workflow permissions → Allow GitHub Actions
+  to create and approve pull requests**.
+
 ### What blocks publication
 
 Blocking gates fail the run; nothing is published:
