@@ -15,7 +15,7 @@ Static HTML/CSS/JS website for UP2CLOUD, an IT consulting firm led by Cesar A. N
 | Layer | Technology |
 |---|---|
 | Frontend | Vanilla HTML5 + plain JavaScript (no framework) |
-| Styling | Tailwind CSS v3 (compiled via CLI from `src/input.css`) |
+| Styling | Tailwind CSS v4 (compiled via CLI from `src/input.css`) |
 | AI Chatbot | Groq API / Llama 3.1 8B Instant |
 | Map | Leaflet.js + CartoDB dark tiles |
 | Analytics | Hotjar (HTTPS-only, skipped on localhost) |
@@ -113,7 +113,7 @@ up2cloud.github.io/
 │       └── uptime-monitor.yml        # Uptime monitoring
 │
 ├── wrangler.toml                     # Cloudflare Pages / Workers config + KV bindings
-├── tailwind.config.js                # Tailwind v3 config
+├── tailwind.config.js                # Tailwind config (loaded via `@config` in `src/input.css`)
 ├── package.json
 └── .env.example                      # Secret variable template
 ```
@@ -223,7 +223,7 @@ The CI pipeline validates both with `terraform fmt -check` and `terraform valida
 
 ### HTML/CSS
 - The site is static HTML — no framework, no build step for JS. Keep it that way unless explicitly requested.
-- Tailwind v3 is used. After editing `src/input.css` or adding new Tailwind classes to HTML, run `npm run build:css` to recompile.
+- Tailwind v4 is used (CLI from `@tailwindcss/cli`). After editing `src/input.css` or adding new Tailwind classes to HTML, run `npm run build:css` to recompile.
 - `assets/css/tailwind.min.css` is committed — rebuild and commit it whenever Tailwind config or classes change.
 - CNAME must always exist in the repo root. Deleting it will break the `up2cloud.tech` custom domain on the next deploy.
 - `.nojekyll` must always exist. Without it, GitHub Pages runs Jekyll and may corrupt the site.
