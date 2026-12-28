@@ -23,18 +23,18 @@ const rl = readline.createInterface({ input: process.stdin, output: process.stdo
 const ask = (q) => new Promise(res => rl.question(q, res));
 
 const BADGE_MAP = {
-  finops:    { cls: 'badge-green',  color: '#34D399', bg: 'rgba(5,150,105,.18)' },
-  devops:    { cls: 'badge-sky',    color: '#38BDF8', bg: 'rgba(3,105,161,.18)' },
-  ai:        { cls: 'badge-purple', color: '#A78BFA', bg: 'rgba(124,58,237,.18)' },
-  security:  { cls: 'badge-orange', color: '#FB923C', bg: 'rgba(234,88,12,.18)'  },
-  cloud:     { cls: 'badge-sky',    color: '#38BDF8', bg: 'rgba(3,105,161,.18)'  },
+  finops:    { label: 'FinOps',   cls: 'badge-green',  color: '#34D399', bg: 'rgba(5,150,105,.18)' },
+  devops:    { label: 'DevOps',   cls: 'badge-sky',    color: '#38BDF8', bg: 'rgba(3,105,161,.18)' },
+  ai:        { label: 'AI',       cls: 'badge-purple', color: '#A78BFA', bg: 'rgba(124,58,237,.18)' },
+  security:  { label: 'Security', cls: 'badge-orange', color: '#FB923C', bg: 'rgba(234,88,12,.18)'  },
+  cloud:     { label: 'Cloud',    cls: 'badge-sky',    color: '#38BDF8', bg: 'rgba(3,105,161,.18)'  },
 };
 
 function slugify(str) {
   return str.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
-function postTemplate({ slug, title, excerpt, date, category, badgeClass, badgeColor, badgeBg }) {
+function postTemplate({ slug, title, excerpt, date, category, badgeClass, badgeColor, badgeBg, hashtags }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -150,6 +150,10 @@ function postTemplate({ slug, title, excerpt, date, category, badgeClass, badgeC
       Wrap up your article here.
     </p>
 
+    <div class="flex flex-wrap gap-2 mt-8" id="article-hashtags">
+      ${hashtags.map(t => `<span class="text-sky-light text-sm">#${t}</span>`).join(' ')}
+    </div>
+
   </div>
 </article>
 
@@ -223,7 +227,9 @@ async function main() {
                     || new Date().toISOString().slice(0,10);
   const catIn    = (await ask('Category (finops/devops/ai/security/cloud): ')).trim().toLowerCase();
   const badge    = BADGE_MAP[catIn] || BADGE_MAP.cloud;
-  const category = catIn.charAt(0).toUpperCase() + catIn.slice(1);
+  const category = badge.label;
+  const hashtags = (await ask('Hashtags, up to 3, comma-separated (e.g. FinOps, CloudCost): '))
+                    .split(',').map(t => t.replace(/[^A-Za-z0-9]/g, '')).filter(Boolean).slice(0, 3);
 
   rl.close();
 
@@ -232,7 +238,7 @@ async function main() {
   const html = postTemplate({
     slug, title, excerpt, date: dateIn,
     category, badgeClass: badge.cls,
-    badgeColor: badge.color, badgeBg: badge.bg,
+    badgeColor: badge.color, badgeBg: badge.bg, hashtags,
   });
   fs.writeFileSync(path.join(postDir, 'index.html'), html);
 
@@ -243,6 +249,7 @@ async function main() {
     date: dateIn,
     category,
     badgeClass: badge.cls,
+    ...(hashtags.length ? { hashtags } : {}),
     featured: false,
   });
   fs.writeFileSync(POSTS_JSON, JSON.stringify(posts, null, 2) + '\n');

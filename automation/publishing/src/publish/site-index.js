@@ -40,6 +40,7 @@ function upsertPostEntry(repoRoot, entry, { featured = true } = {}) {
     date: entry.date,
     category: entry.category,
     badgeClass: entry.badgeClass,
+    ...(entry.hashtags?.length ? { hashtags: entry.hashtags } : {}),
     ...(featured ? { featured: true } : {}),
   };
 

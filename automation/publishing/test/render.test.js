@@ -22,6 +22,7 @@ const article = {
   badgeClass: 'badge-sky',
   date: '2026-08-10',
   keywords: ['Argo Rollouts', 'Kubernetes', 'canary'],
+  hashtags: ['Kubernetes', 'GitOps'],
   bodyMarkdown: [
     '## Why canary releases need an abort condition',
     '',
@@ -52,6 +53,14 @@ test('markdown renders the constructs the .prose CSS styles', () => {
   assert.match(html, /<code>kubectl argo rollouts get rollout<\/code>/);
   assert.match(html, /<strong>live<\/strong>/);
   assert.match(html, /<a href="https:\/\/argo-cd\.readthedocs\.io\/"[^>]*>Argo Rollouts docs<\/a>/);
+});
+
+test('rendered article shows its own hashtags, not the template ones', () => {
+  const { html } = renderArticle(article, { repoRoot: REPO_ROOT, siteBaseUrl: 'https://up2cloud.tech' });
+  const block = html.match(/<div[^>]*id="article-hashtags">[\s\S]*?<\/div>/g);
+  assert.equal(block.length, 1);
+  assert.deepEqual(block[0].match(/#\w+/g), ['#Kubernetes', '#GitOps']);
+  assert.doesNotMatch(html, /#Terraform/);
 });
 
 test('external links get noopener/nofollow, internal links do not', () => {

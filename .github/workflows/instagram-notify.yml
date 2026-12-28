@@ -49,7 +49,8 @@ jobs:
 
           # Instagram only accepts JPEG, so this cannot be the site's PNG OG image.
           img_url = "https://up2cloud.tech/assets/img/og-image.jpg"
-          caption = f"{post['title']}\n\n{post['excerpt']}\n\nLeia mais no link da bio: https://up2cloud.tech/blog/{post['slug']}/ #DevOps #Cloud #FinOps #PlatformEngineering"
+          hashtags = ' '.join(f'#{tag}' for tag in post.get('hashtags') or ['DevOps', 'CloudArchitecture'])
+          caption = f"{post['title']}\n\n{post['excerpt']}\n\nLeia mais no link da bio: https://up2cloud.tech/blog/{post['slug']}/\n\n{hashtags}"
 
           def call_api(path, method='POST', **params):
               query = urllib.parse.urlencode({**params, 'access_token': access_token})

@@ -208,10 +208,17 @@ function renderArticle(article, { repoRoot, siteBaseUrl = 'https://up2cloud.tech
     '    </p>',
   ].join('\n');
 
+  const hashtags = (article.hashtags || [])
+    .map((tag) => `    <span class="text-sky-light text-sm">#${escapeHtml(tag)}</span>`)
+    .join('\n');
+  const hashtagBlock = hashtags
+    ? `\n  <div class="flex flex-wrap gap-2 mt-8" id="article-hashtags">\n${hashtags}\n  </div>`
+    : '';
+
   html = html.replace(
     bodyRegion,
     (_, open, __, close) =>
-      `${open}\n  <div id="article-body-content">\n${bodyHtml}\n\n${closingCta}\n  </div>\n  ${close}`,
+      `${open}\n  <div id="article-body-content">\n${bodyHtml}\n\n${closingCta}\n  </div>${hashtagBlock}\n  ${close}`,
   );
 
   return { html, url, readMinutes, metaTitle, ogImage };

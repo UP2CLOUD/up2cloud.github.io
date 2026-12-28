@@ -219,6 +219,7 @@ class Pipeline {
       ...drafted.outline,
       category: topic.domain.category,
       badgeClass: topic.domain.badgeClass,
+      hashtags: topic.domain.hashtags,
       date: new Date().toISOString().slice(0, 10),
     };
 
@@ -393,6 +394,7 @@ class Pipeline {
         excerpt: metadata.excerpt,
         category: metadata.category,
         badgeClass: metadata.badgeClass,
+        hashtags: metadata.hashtags,
         date: metadata.date,
         keywords: metadata.keywords,
         bodyMarkdown: body,
@@ -524,7 +526,7 @@ class Pipeline {
         opening: promo.opening,
         problem: promo.problem,
         takeaways: promo.takeaways,
-        hashtags: promo.hashtags,
+        hashtags: metadata.hashtags,
         topicLabel: topic.domain.label,
       },
       { siteBaseUrl: cfg.siteBaseUrl, utm: cfg.utm },
