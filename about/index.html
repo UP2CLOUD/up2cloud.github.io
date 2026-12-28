@@ -92,14 +92,14 @@
 <body class="hero-bg min-h-screen">
 
 <nav class="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-white/5">
-  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-    <a href="/" class="flex items-center gap-3 font-heading font-700 text-xl tracking-tighter">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+    <a href="/" aria-label="UP2CLOUD Home" class="flex items-center gap-3 font-heading font-700 text-base sm:text-xl tracking-tighter">
       <div class="w-9 h-9 rounded-lg flex items-center justify-center bg-gradient-to-br from-sky-500 to-sky-700 shadow-lg shadow-sky-500/20">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
       </div>
-      UP2CLOUD
+      <span class="max-[399px]:hidden">UP2CLOUD</span>
     </a>
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-2 sm:gap-4">
       <div class="relative" id="article-lang-picker">
         <button id="article-lang-btn" onclick="toggleArticleLang(event)" class="flex items-center gap-1.5 text-white/60 hover:text-white text-xs font-medium border border-white/20 rounded-lg px-2.5 py-1.5 transition-colors hover:border-white/40 cursor-pointer" aria-haspopup="true" aria-expanded="false">
           <span id="article-lang-flag" class="text-sm leading-none">🇺🇸</span>
@@ -113,8 +113,8 @@
           <button onclick="setArticleLang('fr')" data-lang="fr" class="article-lang-opt w-full flex items-center gap-2 px-3 py-2 text-white/80 hover:text-white hover:bg-white/10 transition-colors text-xs text-left"><span>🇫🇷</span><span>Français</span></button>
         </div>
       </div>
-      <a href="/" class="text-white/60 hover:text-white text-sm transition-colors" data-i18n="about_nav_home">Home</a>
-      <a href="/#contact" class="text-sm font-bold bg-orange-600 text-white px-6 py-2.5 rounded-lg hover:bg-orange-700 transition-all shadow-lg shadow-orange-600/20" data-i18n="about_nav_audit">Free Audit</a>
+      <a href="/" class="hidden sm:inline text-white/60 hover:text-white text-sm transition-colors" data-i18n="about_nav_home">Home</a>
+      <a href="/#contact" class="text-xs sm:text-sm whitespace-nowrap font-bold bg-orange-600 text-white px-3 sm:px-6 py-2.5 rounded-lg hover:bg-orange-700 transition-all shadow-lg shadow-orange-600/20" data-i18n="about_nav_audit">Free Audit</a>
     </div>
   </div>
 </nav>

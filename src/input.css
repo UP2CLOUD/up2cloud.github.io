@@ -17,6 +17,8 @@ input::placeholder,textarea::placeholder{color:#9CA3AF}
 html{scroll-behavior:smooth;overscroll-behavior:none}
 body{font-family:'DM Sans',sans-serif;background:#F8FAFC;color:#0F172A;overscroll-behavior:none}
 h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif}
+/* Long words and inline code would widen the page on small phones. */
+h1,code{overflow-wrap:anywhere}
 
 /* ── Hero background (CRITICAL) ── */
 .hero-bg{background:radial-gradient(circle at 15% 20%,rgba(14,165,233,.28),transparent 28%),radial-gradient(circle at 85% 15%,rgba(124,58,237,.28),transparent 26%),radial-gradient(circle at 50% 85%,rgba(249,115,22,.18),transparent 30%),linear-gradient(135deg,#020617 0%,#0F172A 35%,#0C4A6E 68%,#0369A1 100%)}
