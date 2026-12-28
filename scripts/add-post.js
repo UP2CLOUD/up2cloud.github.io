@@ -197,7 +197,7 @@ function postTemplate({ slug, title, excerpt, date, category, badgeClass, badgeC
 <script>
   const ro = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); }});
-  }, { threshold: 0.1 });
+  }, { threshold: 0 });
   document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
 </script>
 </body>
