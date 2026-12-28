@@ -146,6 +146,13 @@ test('nothing from the reference post is left in a generated article', () => {
   assert.doesNotMatch(html, /terraform|hero-diagram" viewBox|April 22, 2025|IaC Consulting/i);
 });
 
+test('a long article still appears on a phone', () => {
+  // The body fades in as one block. A ratio threshold is unreachable once the
+  // block is much taller than the screen, which leaves the article blank.
+  const { html } = renderArticle(article, { repoRoot: REPO_ROOT });
+  assert.match(html, /IntersectionObserver\([\s\S]*?\{ threshold: 0 \}\)/);
+});
+
 // ── Site index updates ────────────────────────────────────────────────────
 
 function sandboxRepo() {

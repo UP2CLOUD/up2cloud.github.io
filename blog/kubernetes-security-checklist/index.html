@@ -340,7 +340,7 @@ spec:
 </footer>
 
 <script>
-  const obs = new IntersectionObserver(els => els.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)} }), {threshold:.1});
+  const obs = new IntersectionObserver(els => els.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)} }), {threshold: 0 });
   document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 </script>
 <script>
