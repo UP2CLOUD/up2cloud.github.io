@@ -172,20 +172,16 @@ warns 14 days ahead; `cli.js status` reports token health on every run.
 ## Configuration
 
 **Until every credential required by the selected mode is set, the workflow is
-dormant.** For example, `auto` needs a model provider, GitHub, and LinkedIn configuration,
-while `draft` does not need LinkedIn. Scheduled runs exit green with a notice
+dormant.** Every mode needs a model provider, and all but `dry-run` need GitHub.
+Scheduled runs exit green with a notice
 rather than failing every 6 hours — a partially configured pipeline is not a
 broken pipeline, and a workflow that is always red is a workflow nobody reads.
 A manual `workflow_dispatch` still fails loudly: you asked for a run, so you
 should hear why you did not get one.
 
-**`auto` without a LinkedIn token degrades rather than fails.** A *scheduled*
-run set to `auto` with no `LINKEDIN_ACCESS_TOKEN` runs in `draft` and logs why.
-The article is still worth generating and shipping; only the promotion step is
-unavailable, and failing the cron every few hours while LinkedIn's Community
-Management API approval is pending would leave this workflow permanently red.
-A manual `workflow_dispatch` asking for `auto` still errors — someone clicked
-that button expecting a LinkedIn post.
+**`auto` without LinkedIn credentials degrades rather than fails.** The run,
+scheduled or manual, continues as `draft`: it opens the PR, posts nothing to
+LinkedIn, and shows a warning annotation on the Actions run.
 
 Secrets (Settings → Secrets and variables → Actions → **Secrets**):
 
