@@ -139,6 +139,13 @@ test('missing required fields are refused', () => {
   assert.throws(() => renderArticle({ ...article, excerpt: '' }, { repoRoot: REPO_ROOT }), /excerpt/);
 });
 
+test('nothing from the reference post is left in a generated article', () => {
+  const { html } = renderArticle(article, { repoRoot: REPO_ROOT });
+  assert.match(html, /<span>August 10, 2026<\/span>/);
+  assert.match(html, /const POST_SLUG = 'test-generated-article'/);
+  assert.doesNotMatch(html, /terraform|hero-diagram" viewBox|April 22, 2025|IaC Consulting/i);
+});
+
 // ── Site index updates ────────────────────────────────────────────────────
 
 function sandboxRepo() {

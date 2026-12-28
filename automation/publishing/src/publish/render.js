@@ -60,6 +60,33 @@ function replaceMeta(html, attr, name, value) {
 }
 
 /**
+ * Replace the parts of the page that belong to the reference post itself.
+ * Each one must match: a silent miss publishes another article's content.
+ */
+function clearReferenceContent(html, article) {
+  const date = new Date(`${article.date}T00:00:00Z`).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+  const edits = [
+    ['byline date', /<span>[A-Z][a-z]+ \d{1,2}, \d{4}<\/span>/, `<span>${date}</span>`],
+    ['hero diagram', /[ \t]*<svg class="hero-diagram"[\s\S]*?<\/svg>\n/, ''],
+    ['translation slug', /const POST_SLUG = '[^']*'/, `const POST_SLUG = '${article.slug}'`],
+    [
+      'closing CTA',
+      /(<!-- CTA -->[\s\S]*?<span class="badge[^>]*>)[^<]*(<\/span>\s*<h2[^>]*>)[^<]*(<\/h2>\s*<p[^>]*>)[^<]*(<\/p>)/,
+      '$1Cloud Consulting$2Need help putting this into practice?$3Our team helps you design, automate, and operate cloud platforms that are secure, reliable, and cost-efficient.$4',
+    ],
+  ];
+  return edits.reduce((out, [name, pattern, replacement]) => {
+    if (!pattern.test(out)) throw new Error(`Could not locate the ${name} in the reference template`);
+    return out.replace(pattern, replacement);
+  }, html);
+}
+
+/**
  * @param {object} article
  *   { slug, title, metaTitle, excerpt, category, badgeClass, date, keywords,
  *     bodyMarkdown, headline }
@@ -152,15 +179,12 @@ function renderArticle(article, { repoRoot, siteBaseUrl = 'https://up2cloud.tech
   );
   html = replaceTagContent(html, 'h1', 'class="font-heading', `\n      ${escapeHtml(headline)}\n    `);
 
-  // Publication date in the hero byline.
-  html = html.replace(
-    /(<div class="flex items-center gap-4 text-white\/40 text-sm">\s*<span>)([^<]*)(<\/span>)/i,
-    (_, a, __, c) => `${a}${escapeHtml(article.date)}${c}`,
-  );
   html = html.replace(
     /(<span>)\d+(\s*<span data-i18n="blog_min_read">)/i,
     (_, a, b) => `${a}${readMinutes}${b}`,
   );
+
+  html = clearReferenceContent(html, article);
 
   // ── Article body ──────────────────────────────────────────────────────────
   //
@@ -192,4 +216,4 @@ function renderArticle(article, { repoRoot, siteBaseUrl = 'https://up2cloud.tech
   return { html, url, readMinutes, metaTitle, ogImage };
 }
 
-module.exports = { renderArticle, loadTemplate, estimateReadMinutes, REFERENCE_POST, BADGE_STYLES };
+module.exports = { renderArticle, clearReferenceContent, loadTemplate, estimateReadMinutes, REFERENCE_POST, BADGE_STYLES };
