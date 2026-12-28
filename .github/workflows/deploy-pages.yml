@@ -15,7 +15,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  # One group per PR: in a shared group, a newer queued run cancels the older one's checks.
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'pages' }}
   cancel-in-progress: false
 
 env:
@@ -40,7 +41,7 @@ jobs:
           node-version: 24
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Validate required static assets
         run: |
@@ -51,6 +52,9 @@ jobs:
 
       - name: Run HTML and link-quality tests
         run: npm test
+
+      - name: Build Tailwind CSS
+        run: npm run build:css
 
   terraform-validate:
     name: Terraform validate
@@ -80,6 +84,37 @@ jobs:
 
       - name: Terraform validate
         run: terraform validate
+
+  dependabot-auto-merge:
+    name: Dependabot auto-merge
+    needs: [test, terraform-validate]
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        id: metadata
+
+      - name: Merge minor and patch updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          DEPENDENCIES: ${{ steps.metadata.outputs.updated-dependencies-json }}
+        run: |
+          # Every dependency is checked: one with an unknown type (e.g. a removal) also needs review.
+          if ! jq -e 'length > 0 and all(.[]; .updateType == "version-update:semver-minor" or .updateType == "version-update:semver-patch")' <<< "$DEPENDENCIES"; then
+            echo "::notice::Major or unclassified update, left for manual review."
+            exit 0
+          fi
+          # Needs no branch protection: this job only starts after the jobs in "needs" pass.
+          gh pr merge --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
 
   # Manual approval gate — runs on every PR and on pushes to main.
   # Requires a GitHub environment named "production-approval" with at least
