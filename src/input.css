@@ -1,6 +1,16 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss/theme";
+@import "tailwindcss/preflight";
+@import "tailwindcss/utilities" source(none);
+@config "../tailwind.config.js";
+
+/* ── Tailwind v3 defaults that v4 Preflight dropped ── */
+*,::before,::after,::backdrop,::file-selector-button{border-color:#E5E7EB}
+button,[role="button"]{cursor:pointer}
+:disabled{cursor:default}
+input,textarea,select{background-color:Field}
+input::placeholder,textarea::placeholder{color:#9CA3AF}
+/* v3: a responsive text-* resets leading-*. v4 persists it via --tw-leading, inflating headings. */
+*{--tw-leading:initial!important}
 
 /* ── Base ── */
 *,*::before,*::after{box-sizing:border-box}

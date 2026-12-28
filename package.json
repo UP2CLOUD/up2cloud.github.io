@@ -11,8 +11,9 @@
     "test:seo": "node scripts/check-seo.js"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
     "htmlhint": "^1.1.4",
     "sharp": "^0.35.4",
-    "tailwindcss": "^3.4.19"
+    "tailwindcss": "^4.3.3"
   }
 }
