@@ -97,16 +97,16 @@ function postTemplate({ slug, title, excerpt, date, category, badgeClass, badgeC
 
 <!-- NAV -->
 <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background:rgba(15,23,42,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)">
-  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
     <a href="/" class="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-white rounded" aria-label="UP2CLOUD Home">
       <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#0369A1,#0EA5E9)">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>
       </div>
-      <span class="font-heading font-700 text-xl text-white tracking-tight">UP<span style="color:#F97316">2</span><span style="color:#0EA5E9">CLOUD</span></span>
+      <span class="font-heading font-700 text-base sm:text-xl max-[399px]:hidden text-white tracking-tight">UP<span style="color:#F97316">2</span><span style="color:#0EA5E9">CLOUD</span></span>
     </a>
-    <div class="flex items-center gap-4">
-      <a href="/blog" class="text-white/70 hover:text-white text-sm transition-colors">← All posts</a>
-      <a href="/#contact" class="text-xs font-semibold text-white px-4 py-2 rounded-lg" style="background:linear-gradient(135deg,#0369A1,#0EA5E9)">Get in Touch</a>
+    <div class="flex items-center gap-2 sm:gap-4">
+      <a href="/blog" class="whitespace-nowrap text-white/70 hover:text-white text-sm transition-colors">← All posts</a>
+      <a href="/#contact" class="text-xs font-semibold whitespace-nowrap text-white px-3 sm:px-4 py-2 rounded-lg" style="background:linear-gradient(135deg,#0369A1,#0EA5E9)">Get in Touch</a>
     </div>
   </div>
 </nav>
