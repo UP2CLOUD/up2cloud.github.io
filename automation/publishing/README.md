@@ -211,7 +211,7 @@ Variables (→ **Variables**):
 | `CLOUDFLARE_AI_MODEL` | `@cf/meta/llama-3.3-70b-instruct-fp8-fast` | fallback model id — see the [model catalog](https://developers.cloudflare.com/workers-ai/models/) for other `@cf/...` ids |
 | `LINKEDIN_ORGANIZATION_URN` | — | `urn:li:organization:12345678` |
 | `LINKEDIN_TOKEN_EXPIRES_AT` | — | ISO timestamp, drives expiry warnings |
-| `PUBLISH_INTERVAL_HOURS` | `48` | cadence (one article every 48h) |
+| `PUBLISH_INTERVAL_HOURS` | `48` | minimum gap between articles, counted from the last `auto`/`review` publication or merged `automation/blog-*` PR, whichever is newer |
 | `TOPIC_COOLDOWN_DAYS` | `45` | primary-topic repeat window |
 | `AUTOPUBLISH_DISABLED` | — | kill switch |
 | `STATE_BACKEND` | `file` | `file` (git-committed) or `kv` (Cloudflare) |
@@ -235,7 +235,7 @@ so later stages don't repeat a known-failing call). Schema-validation and
 content-quality failures never trigger a provider switch — a different
 provider would likely produce the same bad answer. Any single credential is
 enough to run; none of the free plans have unlimited daily capacity, so
-having several configured is what makes the weekly cadence resilient to one
+having several configured is what makes the cadence resilient to one
 or more of them being tapped out on a given day. Note that Claude usage via
 `CLAUDE_CODE_OAUTH_TOKEN` draws from the same subscription usage pool as
 whoever ran `claude setup-token`'s own interactive Claude Code use.

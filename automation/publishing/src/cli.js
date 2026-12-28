@@ -157,6 +157,19 @@ async function preflightGithub(config, logger) {
   }
 }
 
+/**
+ * A draft is published by a human merging its PR, which the ledger never sees,
+ * so the publish interval has to count those merges as well.
+ */
+async function lastPublishedAt(config, state) {
+  const { repository, token } = config.git;
+  const merged = config.hasCapability('git')
+    ? await gitOps.lastContentMergeAt({ repository, token })
+    : null;
+  const times = [state.lastSuccessfulPublicationAt, merged].filter(Boolean).map((t) => Date.parse(t));
+  return times.length ? new Date(Math.max(...times)).toISOString() : null;
+}
+
 async function commandPublish(config, args, logger) {
   const backend = buildBackend(config);
   const ledger = new Ledger(backend);
@@ -179,8 +192,9 @@ async function commandPublish(config, args, logger) {
   }
 
   const state = await backend.read();
+  const lastPublished = await lastPublishedAt(config, state);
   const schedule = evaluateSchedule({
-    lastSuccessfulPublicationAt: state.lastSuccessfulPublicationAt,
+    lastSuccessfulPublicationAt: lastPublished,
     intervalHours: config.publishIntervalHours,
     now: Date.now(),
     force: Boolean(args.force),
@@ -190,7 +204,7 @@ async function commandPublish(config, args, logger) {
   logger.info('Schedule evaluated', {
     due: schedule.due,
     reason: schedule.reason,
-    lastPublished: state.lastSuccessfulPublicationAt,
+    lastPublished,
     nextEligibleAt: schedule.nextEligibleAt,
   });
 
@@ -302,8 +316,9 @@ async function commandPublish(config, args, logger) {
 async function commandStatus(config, args, logger) {
   const backend = buildBackend(config);
   const state = await backend.read();
+  const lastPublished = await lastPublishedAt(config, state);
   const schedule = evaluateSchedule({
-    lastSuccessfulPublicationAt: state.lastSuccessfulPublicationAt,
+    lastSuccessfulPublicationAt: lastPublished,
     intervalHours: config.publishIntervalHours,
     killSwitch: config.killSwitch,
   });
@@ -311,7 +326,7 @@ async function commandStatus(config, args, logger) {
 
   const report = {
     killSwitch: killSwitchEngaged(config),
-    lastSuccessfulPublicationAt: state.lastSuccessfulPublicationAt,
+    lastSuccessfulPublicationAt: lastPublished,
     due: schedule.due,
     reason: schedule.reason,
     nextEligibleAt: schedule.nextEligibleAt,
@@ -409,7 +424,7 @@ Commands:
 
 Options:
   --mode <m>           dry-run | draft | review | auto   (default: draft)
-  --force              Bypass the weekly interval (kill switch still applies)
+  --force              Bypass the publish interval (kill switch still applies)
   --topic <id>         Force a topic domain id
   --resume <runId>     Resume an incomplete run at its first unfinished stage
   --trigger <name>     Label the run's trigger in the ledger

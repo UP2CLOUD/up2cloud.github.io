@@ -182,6 +182,22 @@ function contentBranchName(date, slug) {
   return `${CONTENT_BRANCH_PREFIX}${date}-${slug}`.slice(0, 100);
 }
 
+/** The repo is public: a fork's branch name must not be able to stall us. */
+function isContentPr(pr, repository) {
+  return pr.head.repo?.full_name === repository && pr.head.ref.startsWith(CONTENT_BRANCH_PREFIX);
+}
+
+/** When the newest content PR was merged, or null if none was. */
+async function lastContentMergeAt({ repository, token, fetchImpl }) {
+  const [owner, repo] = repository.split('/');
+  const closed = await github(
+    `/repos/${owner}/${repo}/pulls?state=closed&sort=updated&direction=desc&per_page=100`,
+    { token, fetchImpl },
+  );
+  const merges = closed.filter((p) => p.merged_at && isContentPr(p, repository)).map((p) => p.merged_at);
+  return merges.sort().at(-1) || null;
+}
+
 /**
  * Find the draft that must be dealt with before a new article is generated:
  * an open content PR, or the newest content branch if it never got a PR.
@@ -192,10 +208,7 @@ async function findPendingDraft({ repository, publishedSlugs, token, fetchImpl }
   const base = `/repos/${owner}/${repo}`;
 
   const open = await github(`${base}/pulls?state=open&per_page=100`, { token, fetchImpl });
-  // The repo is public: a fork's branch name must not be able to stall us.
-  const pr = open.find(
-    (p) => p.head.repo?.full_name === repository && p.head.ref.startsWith(CONTENT_BRANCH_PREFIX),
-  );
+  const pr = open.find((p) => isContentPr(p, repository));
   if (pr) return { branch: pr.head.ref, prNumber: pr.number, prUrl: pr.html_url };
 
   const refs = await github(`${base}/git/matching-refs/heads/${CONTENT_BRANCH_PREFIX}`, { token, fetchImpl });
@@ -302,6 +315,7 @@ module.exports = {
   pushBranch,
   openPullRequest,
   contentBranchName,
+  lastContentMergeAt,
   findPendingDraft,
   assertCanCreatePullRequests,
   waitForChecks,

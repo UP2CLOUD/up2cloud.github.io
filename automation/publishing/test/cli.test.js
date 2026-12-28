@@ -205,7 +205,7 @@ const ORPHAN_REFS = [
 ];
 
 /** Run a draft publish against fake GitHub and model servers, recording calls. */
-async function publishAgainst({ open = [], refs = [], past = [], createPr, runs = [], args = [] }) {
+async function publishAgainst({ open = [], closed = [], refs = [], past = [], createPr, runs = [], args = [] }) {
   const calls = { model: 0, prs: [] };
   const server = http.createServer((req, res) => {
     let raw = '';
@@ -225,6 +225,7 @@ async function publishAgainst({ open = [], refs = [], past = [], createPr, runs 
       }
       if (req.url.includes('/git/matching-refs/')) return reply(200, refs);
       if (req.url.includes('/commits/')) return reply(200, { commit: { message: 'content: Orphan\n\nRun: r1.' } });
+      if (req.url.includes('state=closed')) return reply(200, closed);
       if (req.url.includes('state=all')) return reply(200, past);
       return reply(200, req.url.includes('head=') ? [] : open);
     });
@@ -291,6 +292,31 @@ test('the newest orphan draft gets its PR instead of a new article', async () =>
   assert.equal(r.calls.prs.length, 1);
   assert.equal(r.calls.prs[0].head, ORPHAN);
   assert.equal(r.calls.prs[0].title, 'content: Orphan');
+});
+
+const HOUR = 60 * 60 * 1000;
+const contentPr = (hoursAgo, repo = 'acme/site') => ({
+  merged_at: hoursAgo === null ? null : new Date(Date.now() - hoursAgo * HOUR).toISOString(),
+  head: { ref: ORPHAN, repo: { full_name: repo } },
+});
+
+test('a draft merged within 48h holds back the next article', async () => {
+  const r = await publishAgainst({ closed: [contentPr(80), contentPr(47)] });
+  assert.equal(r.code, 0, r.output);
+  assert.match(r.output, /Not due yet/);
+  assert.deepEqual(r.calls, { model: 0, prs: [] });
+});
+
+test('--force still bypasses the interval after a merged draft', async () => {
+  const r = await publishAgainst({ closed: [contentPr(1)], createPr: PR_BLOCKED, args: ['--force'] });
+  assert.equal(r.code, 2, r.output);
+});
+
+test('older merges, unmerged drafts and fork PRs do not hold back the next article', async () => {
+  const closed = [contentPr(49), contentPr(null), contentPr(1, 'evil/site')];
+  const r = await publishAgainst({ closed, createPr: PR_BLOCKED });
+  assert.equal(r.code, 2, r.output);
+  assert.doesNotMatch(r.output, /Not due yet/);
 });
 
 test('a closed draft or a fork PR does not block, and a failed run is recorded as failed', async () => {
