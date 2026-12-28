@@ -163,7 +163,7 @@
       Platform Engineering + FinOps in 2026: How Elite Cloud Teams Reduce Costs Without Slowing Developers
     </h1>
     <div class="flex items-center gap-4 text-white/40 text-sm mb-8">
-      <span>2026-05-08</span>
+      <span>May 8, 2026</span>
       <span>·</span>
       <span>8 <span data-i18n="blog_min_read">min read</span></span>
     </div>
@@ -352,17 +352,17 @@
 <!-- Related Posts -->
 <section class="py-12 border-t border-white/5" style="background:#0F172A">
   <div class="max-w-3xl mx-auto px-6">
-    <h2 class="font-heading font-bold text-2xl text-white mb-8">Related Insights</h2>
+    <h2 class="font-heading font-bold text-2xl text-white mb-8" data-i18n="blog_related">Related Insights</h2>
     <div class="grid sm:grid-cols-2 gap-6">
 
       <a href="/blog/cloud-cost-anomaly-detection-ai/" class="group block bg-white/5 border border-white/10 rounded-xl p-6 hover:border-sky-light/50 transition-all">
         <span class="text-sky-light text-xs font-bold uppercase tracking-wider mb-2 block">FinOps</span>
-        <h3 class="text-white font-heading font-semibold text-lg group-hover:text-sky-light transition-colors line-clamp-2">How AI Anomaly Detection Catches Cloud Cost Spikes Before They Hurt</h3>
+        <h3 class="text-white font-heading font-semibold text-lg group-hover:text-sky-light transition-colors line-clamp-2" data-i18n="post_title_cloud_cost_anomaly_detection_ai">How AI Anomaly Detection Catches Cloud Cost Spikes Before They Hurt</h3>
       </a>
 
       <a href="/blog/finops-cloud-cost-reduction/" class="group block bg-white/5 border border-white/10 rounded-xl p-6 hover:border-sky-light/50 transition-all">
         <span class="text-sky-light text-xs font-bold uppercase tracking-wider mb-2 block">FinOps</span>
-        <h3 class="text-white font-heading font-semibold text-lg group-hover:text-sky-light transition-colors line-clamp-2">FinOps in Practice: How We Reduced Cloud Costs by 42% for a Global Retailer</h3>
+        <h3 class="text-white font-heading font-semibold text-lg group-hover:text-sky-light transition-colors line-clamp-2" data-i18n="post_title_finops_cloud_cost_reduction">FinOps in Practice: How We Reduced Cloud Costs by 42% for a Global Retailer</h3>
       </a>
 
     </div>
@@ -388,16 +388,16 @@
 <footer style="background:#020617;border-top:1px solid rgba(255,255,255,.07)" class="py-12 mt-0">
   <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-6 text-sm text-white/40">
     <div class="flex items-center gap-3">
-      <div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#0369A1,#0EA5E9)">
+      <div class="w-7 h-7 shrink-0 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#0369A1,#0EA5E9)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>
       </div>
       <span data-i18n="blog_footer_copy">© 2026 UP2CLOUD · Cesar A. Nogueira. All rights reserved.</span>
     </div>
     <div class="flex gap-6">
-      <a href="/" class="hover:text-white/70 transition-colors">Home</a>
+      <a href="/" class="hover:text-white/70 transition-colors" data-i18n="blog_footer_home">Home</a>
       <a href="/blog/" class="hover:text-white/70 transition-colors">Blog</a>
-      <a href="/about/" class="hover:text-white/70 transition-colors">About</a>
-      <a href="/#contact" class="hover:text-white/70 transition-colors">Contact</a>
+      <a href="/about/" class="hover:text-white/70 transition-colors" data-i18n="blog_footer_about">About</a>
+      <a href="/#contact" class="hover:text-white/70 transition-colors" data-i18n="footer_contact_link">Contact</a>
     </div>
   </div>
 </footer>
@@ -450,7 +450,7 @@
     if (heroEl) heroEl.innerHTML = entry.hero;
     if (bodyEl) bodyEl.innerHTML = entry.body;
     statEls.forEach((el, i) => { if (el && entry.stats && entry.stats[i]) el.textContent = entry.stats[i]; });
-    document.querySelectorAll('.prose ul.reveal-list').forEach(ul => {
+    document.querySelectorAll('.prose ul.reveal-list, .prose .reveal').forEach(ul => {
       ul.classList.remove('visible');
       ro.observe(ul);
     });

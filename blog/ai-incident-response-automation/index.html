@@ -172,7 +172,7 @@
     </h1>
     <div class="flex flex-wrap items-center gap-4 text-sm text-white/50 mb-8">
       <div class="flex items-center gap-3">
-        <img src="/assets/img/cesar.webp" alt="Cesar A. Nogueira" width="48" height="48" loading="lazy" class="w-8 h-8 rounded-full object-cover" style="object-position:64% 62%;transform:scale(1.5);transform-origin:center" />
+        <img src="/assets/img/cesar.webp" alt="Cesar A. Nogueira" width="48" height="48" loading="lazy" class="w-12 h-12 shrink-0 rounded-full object-cover" style="object-position:64% 62%" />
         <span class="text-white/70 font-medium">Cesar A. Nogueira</span>
       </div>
       <span>May 5, 2025</span>
@@ -326,17 +326,17 @@
 <!-- Related Posts -->
 <section class="py-12 border-t border-white/5" style="background:#0F172A">
   <div class="max-w-3xl mx-auto px-6">
-    <h2 class="font-heading font-bold text-2xl text-white mb-8">Related Insights</h2>
+    <h2 class="font-heading font-bold text-2xl text-white mb-8" data-i18n="blog_related">Related Insights</h2>
     <div class="grid sm:grid-cols-2 gap-6">
 
       <a href="/blog/platform-engineering-finops-2026/" class="group block bg-white/5 border border-white/10 rounded-xl p-6 hover:border-sky-light/50 transition-all">
         <span class="text-sky-light text-xs font-bold uppercase tracking-wider mb-2 block">Finops</span>
-        <h3 class="text-white font-heading font-semibold text-lg group-hover:text-sky-light transition-colors line-clamp-2">Platform Engineering + FinOps in 2026: How Elite Cloud Teams Reduce Costs Without Slowing Developers</h3>
+        <h3 class="text-white font-heading font-semibold text-lg group-hover:text-sky-light transition-colors line-clamp-2" data-i18n="post_title_platform_engineering_finops_2026">Platform Engineering + FinOps in 2026: How Elite Cloud Teams Reduce Costs Without Slowing Developers</h3>
       </a>
 
       <a href="/blog/cloud-cost-anomaly-detection-ai/" class="group block bg-white/5 border border-white/10 rounded-xl p-6 hover:border-sky-light/50 transition-all">
         <span class="text-sky-light text-xs font-bold uppercase tracking-wider mb-2 block">FinOps</span>
-        <h3 class="text-white font-heading font-semibold text-lg group-hover:text-sky-light transition-colors line-clamp-2">How AI Anomaly Detection Catches Cloud Cost Spikes Before They Hurt</h3>
+        <h3 class="text-white font-heading font-semibold text-lg group-hover:text-sky-light transition-colors line-clamp-2" data-i18n="post_title_cloud_cost_anomaly_detection_ai">How AI Anomaly Detection Catches Cloud Cost Spikes Before They Hurt</h3>
       </a>
 
     </div>
@@ -347,13 +347,11 @@
   <div class="max-w-3xl mx-auto px-6 reveal">
     <div class="rounded-2xl p-10 text-center relative overflow-hidden" style="background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(14,165,233,.12));border:1px solid rgba(167,139,250,.2)">
       <div class="absolute w-64 h-64 rounded-full opacity-10 pointer-events-none" style="background:radial-gradient(circle,#7C3AED,transparent);top:-20%;right:-10%;filter:blur(50px)"></div>
-      <span class="badge badge-purple inline-block mb-4">AI Automation</span>
-      <h2 class="font-heading font-bold text-3xl text-white mb-4">Need AI-powered incident response?</h2>
-      <p class="text-white/60 mb-8 leading-relaxed max-w-xl mx-auto">
-        We deploy and configure OpenClaw for your stack — integrating with your existing observability tools, building your runbook library, and getting you to sub-60-second MTTR.
-      </p>
+      <span class="badge badge-purple inline-block mb-4" data-i18n="post_cta_incident_badge">AI Automation</span>
+      <h2 class="font-heading font-bold text-3xl text-white mb-4" data-i18n="post_cta_incident_title">Need AI-powered incident response?</h2>
+      <p class="text-white/60 mb-8 leading-relaxed max-w-xl mx-auto" data-i18n="post_cta_incident_sub">We deploy and configure OpenClaw for your stack — integrating with your existing observability tools, building your runbook library, and getting you to sub-60-second MTTR.</p>
       <a href="/#contact" class="inline-flex items-center gap-2 font-semibold text-white px-8 py-3.5 rounded-xl transition-all hover:opacity-90" style="background:linear-gradient(135deg,#7C3AED,#A855F7)">
-        Let's Talk
+        <span data-i18n="blog_talk_btn">Let's Talk</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>
@@ -364,16 +362,16 @@
 <footer style="background:#020617;border-top:1px solid rgba(255,255,255,.07)" class="py-12 mt-0">
   <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-6 text-sm text-white/40">
     <div class="flex items-center gap-3">
-      <div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#0369A1,#0EA5E9)">
+      <div class="w-7 h-7 shrink-0 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#0369A1,#0EA5E9)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>
       </div>
       <span data-i18n="blog_footer_copy">© 2026 UP2CLOUD · Cesar A. Nogueira. All rights reserved.</span>
     </div>
     <div class="flex gap-6">
-      <a href="/" class="hover:text-white/70 transition-colors">Home</a>
+      <a href="/" class="hover:text-white/70 transition-colors" data-i18n="blog_footer_home">Home</a>
       <a href="/blog/" class="hover:text-white/70 transition-colors">Blog</a>
-      <a href="/about/" class="hover:text-white/70 transition-colors">About</a>
-      <a href="/#contact" class="hover:text-white/70 transition-colors">Contact</a>
+      <a href="/about/" class="hover:text-white/70 transition-colors" data-i18n="blog_footer_about">About</a>
+      <a href="/#contact" class="hover:text-white/70 transition-colors" data-i18n="footer_contact_link">Contact</a>
     </div>
   </div>
 </footer>
@@ -426,7 +424,7 @@
     if (heroEl) heroEl.innerHTML = entry.hero;
     if (bodyEl) bodyEl.innerHTML = entry.body;
     statEls.forEach((el, i) => { if (el && entry.stats && entry.stats[i]) el.textContent = entry.stats[i]; });
-    document.querySelectorAll('.prose ul.reveal-list').forEach(ul => {
+    document.querySelectorAll('.prose ul.reveal-list, .prose .reveal').forEach(ul => {
       ul.classList.remove('visible');
       ro.observe(ul);
     });

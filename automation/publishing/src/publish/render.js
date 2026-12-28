@@ -76,8 +76,8 @@ function clearReferenceContent(html, article) {
     ['translation slug', /const POST_SLUG = '[^']*'/, `const POST_SLUG = '${article.slug}'`],
     [
       'closing CTA',
-      /(<!-- CTA -->[\s\S]*?<span class="badge[^>]*>)[^<]*(<\/span>\s*<h2[^>]*>)[^<]*(<\/h2>\s*<p[^>]*>)[^<]*(<\/p>)/,
-      '$1Cloud Consulting$2Need help putting this into practice?$3Our team helps you design, automate, and operate cloud platforms that are secure, reliable, and cost-efficient.$4',
+      /(<!-- CTA -->[\s\S]*?<span class="badge[^>]*?) data-i18n="[^"]*">[^<]*(<\/span>\s*<h2[^>]*?) data-i18n="[^"]*">[^<]*(<\/h2>\s*<p[^>]*?) data-i18n="[^"]*">[^<]*(<\/p>)/,
+      '$1 data-i18n="post_cta_generic_badge">Cloud Consulting$2 data-i18n="post_cta_generic_title">Need help putting this into practice?$3 data-i18n="post_cta_generic_sub">Our team helps you design, automate, and operate cloud platforms that are secure, reliable, and cost-efficient.$4',
     ],
   ];
   return edits.reduce((out, [name, pattern, replacement]) => {
@@ -210,7 +210,8 @@ function renderArticle(article, { repoRoot, siteBaseUrl = 'https://up2cloud.tech
 
   html = html.replace(
     bodyRegion,
-    (_, open, __, close) => `${open}\n\n${bodyHtml}\n\n${closingCta}\n\n  ${close}`,
+    (_, open, __, close) =>
+      `${open}\n  <div id="article-body-content">\n${bodyHtml}\n\n${closingCta}\n  </div>\n  ${close}`,
   );
 
   return { html, url, readMinutes, metaTitle, ogImage };

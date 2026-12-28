@@ -163,7 +163,7 @@
       OpenClaw + Cloud Infrastructure: The Future of Autonomous AI Ops
     </h1>
     <div class="flex items-center gap-4 text-white/40 text-sm">
-      <span>2026-05-09</span>
+      <span>May 9, 2026</span>
       <span>·</span>
       <span>12 <span data-i18n="blog_min_read">min read</span></span>
     </div>
@@ -262,15 +262,15 @@
 <!-- Related Posts -->
 <section class="py-12 border-t border-white/5" style="background:#0F172A">
   <div class="max-w-3xl mx-auto px-6">
-    <h2 class="font-heading font-bold text-2xl text-white mb-8">Related Insights</h2>
+    <h2 class="font-heading font-bold text-2xl text-white mb-8" data-i18n="blog_related">Related Insights</h2>
     <div class="grid sm:grid-cols-2 gap-6">
       <a href="/blog/ai-incident-response-automation/" class="group block bg-white/5 border border-white/10 rounded-xl p-6 hover:border-sky-light/50 transition-all">
         <span class="text-sky-light text-xs font-bold uppercase tracking-wider mb-2 block">AI</span>
-        <h3 class="text-white font-heading font-semibold text-lg group-hover:text-sky-light transition-colors line-clamp-2">AI-Powered Incident Response: Alert to Resolution</h3>
+        <h3 class="text-white font-heading font-semibold text-lg group-hover:text-sky-light transition-colors line-clamp-2" data-i18n="post_title_ai_incident_response_automation">AI-Powered Incident Response: Alert to Resolution</h3>
       </a>
       <a href="/blog/platform-engineering-finops-2026/" class="group block bg-white/5 border border-white/10 rounded-xl p-6 hover:border-sky-light/50 transition-all">
         <span class="text-sky-light text-xs font-bold uppercase tracking-wider mb-2 block">FinOps</span>
-        <h3 class="text-white font-heading font-semibold text-lg group-hover:text-sky-light transition-colors line-clamp-2">Platform Engineering + FinOps in 2026</h3>
+        <h3 class="text-white font-heading font-semibold text-lg group-hover:text-sky-light transition-colors line-clamp-2" data-i18n="post_title_platform_engineering_finops_2026">Platform Engineering + FinOps in 2026</h3>
       </a>
     </div>
   </div>
@@ -287,12 +287,10 @@
 <section class="py-16" style="background:#020617">
   <div class="max-w-3xl mx-auto px-6 reveal">
     <div class="rounded-2xl p-10 text-center relative overflow-hidden" style="background:linear-gradient(135deg,rgba(3,105,161,.15),rgba(124,58,237,.12));border:1px solid rgba(14,165,233,.2)">
-      <h2 class="font-heading font-bold text-3xl text-white mb-4" data-i18n="blog_article_cta_title">Ready to automate your cloud?</h2>
-      <p class="text-white/60 mb-8 leading-relaxed max-w-xl mx-auto">
-        Book a free 45-minute consultation. We'll show you how OpenClaw can revolutionize your engineering productivity.
-      </p>
+      <h2 class="font-heading font-bold text-3xl text-white mb-4" data-i18n="post_cta_openclaw_title">Ready to automate your cloud?</h2>
+      <p class="text-white/60 mb-8 leading-relaxed max-w-xl mx-auto" data-i18n="post_cta_openclaw_sub">Book a free 45-minute consultation. We'll show you how OpenClaw can revolutionize your engineering productivity.</p>
       <a href="/#contact" class="inline-flex items-center gap-2 font-semibold text-white px-8 py-3.5 rounded-xl transition-all hover:opacity-90" style="background:linear-gradient(135deg,#0369A1,#0EA5E9)">
-        Book Free Consultation
+        <span data-i18n="post_cta_openclaw_btn">Book Free Consultation</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>
@@ -303,16 +301,16 @@
 <footer style="background:#020617;border-top:1px solid rgba(255,255,255,.07)" class="py-12 mt-0">
   <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-6 text-sm text-white/40">
     <div class="flex items-center gap-3">
-      <div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#0369A1,#0EA5E9)">
+      <div class="w-7 h-7 shrink-0 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#0369A1,#0EA5E9)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>
       </div>
       <span data-i18n="blog_footer_copy">© 2026 UP2CLOUD · Cesar A. Nogueira. All rights reserved.</span>
     </div>
     <div class="flex gap-6">
-      <a href="/" class="hover:text-white/70 transition-colors">Home</a>
+      <a href="/" class="hover:text-white/70 transition-colors" data-i18n="blog_footer_home">Home</a>
       <a href="/blog/" class="hover:text-white/70 transition-colors">Blog</a>
-      <a href="/about/" class="hover:text-white/70 transition-colors">About</a>
-      <a href="/#contact" class="hover:text-white/70 transition-colors">Contact</a>
+      <a href="/about/" class="hover:text-white/70 transition-colors" data-i18n="blog_footer_about">About</a>
+      <a href="/#contact" class="hover:text-white/70 transition-colors" data-i18n="footer_contact_link">Contact</a>
     </div>
   </div>
 </footer>
@@ -363,7 +361,7 @@
     if (!entry) return;
     if (heroEl) heroEl.innerHTML = entry.hero;
     if (bodyEl) bodyEl.innerHTML = entry.body;
-    document.querySelectorAll('.prose ul.reveal-list').forEach(ul => {
+    document.querySelectorAll('.prose ul.reveal-list, .prose .reveal').forEach(ul => {
       ul.classList.remove('visible');
       ro.observe(ul);
     });

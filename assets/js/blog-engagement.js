@@ -23,6 +23,74 @@
 
   const API = '/api';
 
+  // ── Translations ────────────────────────────────────────────────────────
+
+  const STRINGS = {
+    en: {
+      useful: 'Found this useful?', like: 'Like this post',
+      count: n => (n === 1 ? '1 comment' : `${n} comments`),
+      empty: 'Be the first to leave a comment below.', loadError: 'Could not load comments.',
+      title: 'Leave a comment', name: 'Your name', email: 'Email (private, not shown)',
+      message: 'Share your thoughts…', comments: 'Comments',
+      privacy: 'Your email is used for spam prevention only and is never displayed publicly.',
+      submit: 'Post Comment', posting: 'Posting…', required: 'Please fill in all required fields.',
+      sent: '✓ Comment submitted! It will appear shortly.',
+      postError: 'Failed to post comment. Please try again.',
+    },
+    pt: {
+      useful: 'Este artigo foi útil?', like: 'Curtir este artigo',
+      count: n => (n === 1 ? '1 comentário' : `${n} comentários`),
+      empty: 'Seja o primeiro a deixar um comentário.', loadError: 'Não foi possível carregar os comentários.',
+      title: 'Deixe um comentário', name: 'Seu nome', email: 'E-mail (privado, não exibido)',
+      message: 'Compartilhe sua opinião…', comments: 'Comentários',
+      privacy: 'Seu e-mail é usado apenas para evitar spam e nunca é exibido publicamente.',
+      submit: 'Publicar Comentário', posting: 'Publicando…', required: 'Preencha todos os campos obrigatórios.',
+      sent: '✓ Comentário enviado! Ele aparecerá em breve.',
+      postError: 'Não foi possível publicar o comentário. Tente novamente.',
+    },
+    es: {
+      useful: '¿Le resultó útil?', like: 'Me gusta este artículo',
+      count: n => (n === 1 ? '1 comentario' : `${n} comentarios`),
+      empty: 'Sea el primero en dejar un comentario.', loadError: 'No se pudieron cargar los comentarios.',
+      title: 'Deje un comentario', name: 'Su nombre', email: 'Correo (privado, no se muestra)',
+      message: 'Comparta su opinión…', comments: 'Comentarios',
+      privacy: 'Su correo se usa solo para evitar spam y nunca se muestra públicamente.',
+      submit: 'Publicar Comentario', posting: 'Publicando…', required: 'Complete todos los campos obligatorios.',
+      sent: '✓ ¡Comentario enviado! Aparecerá en breve.',
+      postError: 'No se pudo publicar el comentario. Inténtelo de nuevo.',
+    },
+    fr: {
+      useful: 'Cet article vous a été utile ?', like: 'Aimer cet article',
+      count: n => (n <= 1 ? `${n} commentaire` : `${n} commentaires`),
+      empty: 'Soyez le premier à laisser un commentaire.', loadError: 'Impossible de charger les commentaires.',
+      title: 'Laissez un commentaire', name: 'Votre nom', email: 'E-mail (privé, non affiché)',
+      message: 'Partagez votre avis…', comments: 'Commentaires',
+      privacy: 'Votre e-mail sert uniquement à éviter le spam et n’est jamais affiché publiquement.',
+      submit: 'Publier le Commentaire', posting: 'Publication…', required: 'Veuillez remplir tous les champs obligatoires.',
+      sent: '✓ Commentaire envoyé ! Il apparaîtra bientôt.',
+      postError: 'Échec de la publication. Veuillez réessayer.',
+    },
+  };
+
+  const t = key => (STRINGS[document.documentElement.lang.slice(0, 2)] || STRINGS.en)[key];
+  const localized = new Map();
+
+  // Render now and again whenever the page's language picker changes <html lang>.
+  function localize(node, render) {
+    localized.set(node, render);
+    render(node);
+    return node;
+  }
+
+  new MutationObserver(() => localized.forEach((render, node) => render(node)))
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+  const text = key => node => { node.textContent = t(key); };
+  const field = key => node => {
+    node.placeholder = `${t(key)} *`;
+    node.setAttribute('aria-label', t(key));
+  };
+
   // ── Shared helpers ──────────────────────────────────────────────────────
 
   function el(tag, props, ...children) {
@@ -56,16 +124,16 @@
     const heartSVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     const btn = el('button', {
       cls: `likes-btn${liked ? ' liked' : ''}`,
-      'aria-label': 'Like this post',
       'aria-pressed': liked ? 'true' : 'false',
       type: 'button',
     });
     btn.innerHTML = heartSVG;
+    localize(btn, node => node.setAttribute('aria-label', t('like')));
     btn.append(countEl);
 
     mount.append(
       el('div', { cls: 'likes-wrap' },
-        el('span', { cls: 'likes-label' }, 'Found this useful?'),
+        localize(el('span', { cls: 'likes-label' }), text('useful')),
         btn
       )
     );
@@ -141,17 +209,16 @@
       const d = await r.json();
       const comments = d.comments || [];
 
-      const plural = comments.length === 1 ? '1 comment' : `${comments.length} comments`;
-      countEl.textContent = plural;
+      localize(countEl, node => { node.textContent = t('count')(comments.length); });
       listEl.innerHTML = '';
 
       if (comments.length === 0) {
-        listEl.append(el('p', { cls: 'comments-empty' }, 'Be the first to leave a comment below.'));
+        listEl.append(localize(el('p', { cls: 'comments-empty' }), text('empty')));
       } else {
         comments.forEach(c => listEl.append(renderComment(c)));
       }
     } catch {
-      listEl.append(el('p', { cls: 'comments-empty' }, 'Could not load comments.'));
+      listEl.append(localize(el('p', { cls: 'comments-empty' }), text('loadError')));
     }
   }
 
@@ -177,25 +244,25 @@
     // ── Form ──
     const nameInput = el('input', {
       type: 'text', name: 'name', id: 'comment-name',
-      placeholder: 'Your name *', required: 'true',
+      required: 'true',
       maxlength: '80', autocomplete: 'name',
       cls: 'comment-input',
-      'aria-label': 'Your name',
     });
     const emailInput = el('input', {
       type: 'email', name: 'email', id: 'comment-email',
-      placeholder: 'Email (private, not shown) *', required: 'true',
+      required: 'true',
       maxlength: '200', autocomplete: 'email',
       cls: 'comment-input',
-      'aria-label': 'Email address (not shown publicly)',
     });
     const msgInput = el('textarea', {
       name: 'message', id: 'comment-message',
-      placeholder: 'Share your thoughts… *', required: 'true',
+      required: 'true',
       rows: '4', maxlength: '2000',
       cls: 'comment-input comment-textarea',
-      'aria-label': 'Your comment',
     });
+    localize(nameInput, field('name'));
+    localize(emailInput, field('email'));
+    localize(msgInput, field('message'));
     // Honeypot — CSS-hidden, bots fill it
     const honeypot = el('input', {
       type: 'text', name: 'website', tabindex: '-1',
@@ -204,21 +271,19 @@
     });
     const submitBtn = el('button', {
       type: 'submit', cls: 'comment-submit',
-      'aria-label': 'Post comment',
-    }, 'Post Comment');
+    });
+    localize(submitBtn, text('submit'));
     const statusEl = el('p', { cls: 'comment-status', role: 'status', 'aria-live': 'assertive' });
 
     const form = el('form', {
       cls: 'comment-form', novalidate: 'true',
-      'aria-label': 'Leave a comment',
+      'aria-labelledby': 'comment-form-title',
     },
-      el('h4', { cls: 'comment-form-title' }, 'Leave a comment'),
+      localize(el('h4', { cls: 'comment-form-title', id: 'comment-form-title' }), text('title')),
       el('div', { cls: 'comment-form-row' }, nameInput, emailInput),
       msgInput,
       honeypot,
-      el('p', { cls: 'comment-privacy' },
-        'Your email is used for spam prevention only and is never displayed publicly.'
-      ),
+      localize(el('p', { cls: 'comment-privacy' }), text('privacy')),
       el('div', { cls: 'comment-form-footer' }, submitBtn, statusEl),
     );
 
@@ -229,13 +294,13 @@
       const message = msgInput.value.trim();
 
       if (!name || !email || !message) {
-        statusEl.textContent = 'Please fill in all required fields.';
+        statusEl.textContent = t('required');
         statusEl.className = 'comment-status error';
         return;
       }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Posting…';
+      submitBtn.textContent = t('posting');
       statusEl.textContent = '';
       statusEl.className = 'comment-status';
 
@@ -252,27 +317,21 @@
         if (!r.ok) throw new Error(d.error || 'Unknown error');
 
         form.reset();
-        statusEl.textContent = '✓ Comment submitted! It will appear shortly.';
+        statusEl.textContent = t('sent');
         statusEl.className = 'comment-status success';
         await loadComments(listEl, countEl);
       } catch (err) {
-        statusEl.textContent = err.message || 'Failed to post comment. Please try again.';
+        statusEl.textContent = err.message || t('postError');
         statusEl.className = 'comment-status error';
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Post Comment';
+        submitBtn.textContent = t('submit');
       }
     });
 
     mount.append(
-      el('section', {
-        cls: 'comments-section',
-        'aria-label': 'Comments',
-      },
-        heading,
-        listEl,
-        form,
-      )
+      localize(el('section', { cls: 'comments-section' }, heading, listEl, form),
+        node => node.setAttribute('aria-label', t('comments')))
     );
 
     await loadComments(listEl, countEl);
