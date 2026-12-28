@@ -144,6 +144,8 @@ test('nothing from the reference post is left in a generated article', () => {
   assert.match(html, /<span>August 10, 2026<\/span>/);
   assert.match(html, /const POST_SLUG = 'test-generated-article'/);
   assert.doesNotMatch(html, /terraform|hero-diagram" viewBox|April 22, 2025|IaC Consulting/i);
+  assert.match(html, /data-i18n="post_cta_generic_title"/);
+  assert.match(html, /id="article-body-content"/);
 });
 
 test('a long article still appears on a phone', () => {
