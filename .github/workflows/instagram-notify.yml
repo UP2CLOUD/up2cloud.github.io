@@ -38,29 +38,39 @@ jobs:
           NEW_POSTS: ${{ steps.detect.outputs.new_posts }}
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request, urllib.error, sys, time
+          import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
           access_token = os.environ.get('ACCESS_TOKEN')
           user_id = os.environ.get('USER_ID')
+          if not access_token or not user_id:
+              print('::warning title=Instagram post skipped::Set the INSTAGRAM_ACCESS_TOKEN and INSTAGRAM_USER_ID secrets to enable it.')
+              sys.exit(0)
           post = json.loads(os.environ.get('NEW_POSTS', '[]'))[0]
-          
-          # Use site OG image
-          img_url = "https://up2cloud.tech/assets/img/og-image.png"
+
+          # Instagram only accepts JPEG, so this cannot be the site's PNG OG image.
+          img_url = "https://up2cloud.tech/assets/img/og-image.jpg"
           caption = f"{post['title']}\n\n{post['excerpt']}\n\nLeia mais no link da bio: https://up2cloud.tech/blog/{post['slug']}/ #DevOps #Cloud #FinOps #PlatformEngineering"
 
-          def call_api(url, data=None, method='POST'):
-              req = urllib.request.Request(url, data=data, headers={'Content-Type': 'application/json'}, method=method)
-              with urllib.request.urlopen(req) as resp:
-                  return json.loads(resp.read())
+          def call_api(path, method='POST', **params):
+              query = urllib.parse.urlencode({**params, 'access_token': access_token})
+              req = urllib.request.Request(f'https://graph.facebook.com/v25.0/{path}?{query}', method=method)
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as resp:
+                      return json.loads(resp.read())
+              except urllib.error.HTTPError as err:
+                  body = err.read().decode('utf-8', 'replace').replace('\n', ' ')[:500]
+                  sys.exit(f'::error title=Instagram API {err.code}::{body}')
 
-          # 1. Create Media Container
-          container_url = f"https://graph.facebook.com/v20.0/{user_id}/media?image_url={img_url}&caption={urllib.parse.quote(caption)}&access_token={access_token}"
-          container = call_api(container_url)
-          container_id = container['id']
-          
-          # 2. Publish Container
-          time.sleep(5) # Wait for processing
-          publish_url = f"https://graph.facebook.com/v20.0/{user_id}/media_publish?creation_id={container_id}&access_token={access_token}"
-          call_api(publish_url)
+          container_id = call_api(f'{user_id}/media', image_url=img_url, caption=caption)['id']
+
+          for _ in range(10):
+              status = call_api(container_id, method='GET', fields='status_code,status')
+              if status['status_code'] != 'IN_PROGRESS':
+                  break
+              time.sleep(30)
+          if status['status_code'] != 'FINISHED':
+              sys.exit(f'::error title=Instagram rejected the image::{json.dumps(status)}')
+
+          call_api(f'{user_id}/media_publish', creation_id=container_id)
           print('Posted successfully')
           PY
