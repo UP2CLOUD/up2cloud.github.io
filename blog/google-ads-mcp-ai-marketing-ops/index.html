@@ -13,7 +13,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Google Ads MCP: AI Agents for Marketing Ops — UP2CLOUD</title>
-  <meta name="description" content="Google shipped a read-only MCP server for Google Ads: how to wire it into an AI workflow, and why read-only is the right posture for agents touching ad spend." />
+  <meta name="description" content="How we use Google's official MCP server for Google Ads, how to set it up, and why it's a good thing that it can only read." />
   <meta name="keywords" content="Google Ads MCP, Model Context Protocol, MCP server, AI agents, Google Ads API, GAQL, marketing ops, AI governance, Claude Code, FinOps" />
   <meta property="og:title" content="Google Ads MCP: AI Agents for Marketing Ops — UP2CLOUD" />
   <meta property="og:type" content="article" />
@@ -56,7 +56,7 @@
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": "Google Ads MCP: AI Agents for Marketing Ops",
-    "description": "Google shipped a read-only MCP server for Google Ads: how to wire it into an AI workflow, and why read-only is the right posture for agents touching ad spend.",
+    "description": "How we use Google's official MCP server for Google Ads, how to set it up, and why it's a good thing that it can only read.",
     "datePublished": "2026-09-02",
     "author": {
       "@type": "Person",
@@ -105,13 +105,13 @@
 }
   </script>
   <meta property="og:image" content="https://up2cloud.tech/assets/img/blog/google-ads-mcp-ai-marketing-ops-og.png" />
-  <meta property="og:description" content="Google shipped a read-only MCP server for Google Ads: how to wire it into an AI workflow, and why read-only is the right posture for agents touching ad spend." />
+  <meta property="og:description" content="How we use Google's official MCP server for Google Ads, how to set it up, and why it's a good thing that it can only read." />
   <meta name="author" content="César Nogueira" />
   <meta property="article:author" content="https://up2cloud.tech/about/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@up2cloud" />
   <meta name="twitter:title" content="Google Ads MCP: AI Agents for Marketing Ops — UP2CLOUD" />
-  <meta name="twitter:description" content="Google shipped a read-only MCP server for Google Ads: how to wire it into an AI workflow, and why read-only is the right posture for agents touching ad spend." />
+  <meta name="twitter:description" content="How we use Google's official MCP server for Google Ads, how to set it up, and why it's a good thing that it can only read." />
   <meta name="twitter:image" content="https://up2cloud.tech/assets/img/blog/google-ads-mcp-ai-marketing-ops-og.png" />
 </head>
 <body>
@@ -158,7 +158,7 @@
     <div class="flex items-center gap-4 text-white/40 text-sm">
       <span>September 2, 2026</span>
       <span>·</span>
-      <span>6 <span data-i18n="blog_min_read">min read</span></span>
+      <span>2 <span data-i18n="blog_min_read">min read</span></span>
     </div>
   </div>
 </section>
@@ -167,25 +167,18 @@
 <article class="py-14" style="background:#0F172A">
   <div class="max-w-3xl mx-auto px-6 prose">
   <div id="article-body-content">
-
-    <p>Google publishes an official <a href="https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server" class="text-sky-light hover:underline">Google Ads MCP server</a> — a Model Context Protocol endpoint that lets an AI agent query a Google Ads account directly. We wired it into our own toolchain here at UP2CLOUD to support keyword research and campaign auditing, and the design is worth calling out: it's read-only by construction, not by policy.</p>
-
-    <h2>What it actually exposes</h2>
-    <p>The server ships three tools, all read-only:</p>
-    <ul>
-      <li><code>list_accessible_customers</code> — the customer IDs and account names an authenticated user can see</li>
-      <li><code>search</code> — arbitrary <a href="https://developers.google.com/google-ads/api/docs/query/overview" class="text-sky-light hover:underline">GAQL</a> queries against metrics, budgets, and campaign status</li>
-      <li><code>get_resource_metadata</code> — schema metadata for resource types like campaigns and ad groups</li>
-    </ul>
-    <p>There is no mutation path. An agent connected to this server cannot pause a campaign, change a bid, or create an asset — it can only read what GAQL exposes. That's a deliberate constraint, and it's the right one for anything touching ad spend.</p>
-
-    <h2>Why read-only-by-design matters</h2>
-    <p>The same governance instinct we apply to <a href="/blog/openclaw-autonomous-infra-ops/" class="text-sky-light hover:underline">autonomous infrastructure agents</a> — least privilege, no standing write access, everything auditable — applies to marketing spend once an AI agent is in the loop. A misconfigured write-capable agent against a live Ads account is a budget incident waiting to happen, the same category of risk as an over-permissioned service account in a cloud project. Google shipping this as read-only means the blast radius of a bad prompt or a runaway loop is bounded to wasted API quota, not wasted ad spend.</p>
-    <p>That constraint doesn't make the tool less useful — diagnosis and research don't need write access. Every legitimate use case below is read-only by nature.</p>
-
-    <h2>Setup, in short</h2>
-    <p>It runs locally via <code>pipx</code>, or as a container on Cloud Run for shared/team access. Locally, it's one entry in an MCP client config:</p>
-    <pre><code>{
+<p>Google has an official <a href="https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server" class="text-sky-light hover:underline" target="_blank" rel="noopener noreferrer">MCP server for Google Ads</a>. It lets an AI agent query an Ads account directly. We use it at UP2CLOUD for keyword research and campaign audits, and what I like most is what it can't do: write.</p>
+<h2>Three tools, all read-only</h2>
+<ul>
+<li><code>list_accessible_customers</code>: the accounts you can see.</li>
+<li><code>search</code>: any <a href="https://developers.google.com/google-ads/api/docs/query/overview" class="text-sky-light hover:underline" target="_blank" rel="noopener noreferrer">GAQL</a> query on metrics, budgets and campaign status.</li>
+<li><code>get_resource_metadata</code>: the schema for campaigns, ad groups and so on.</li>
+</ul>
+<p>The agent can't pause a campaign, change a bid or create an ad. If a prompt goes wrong or a loop runs away, you waste API quota and your budget stays where it was.</p>
+<p>It's the same rule we follow for <a href="/blog/openclaw-autonomous-infra-ops/" class="text-sky-light hover:underline">agents that touch infrastructure</a>: least privilege, and everything auditable.</p>
+<h2>Setup</h2>
+<p>It runs locally with <code>pipx</code>, or on Cloud Run if the whole team needs it. Locally, it's one entry in your MCP client:</p>
+<pre><code>{
   "mcpServers": {
     "google-ads-mcp": {
       "command": "pipx",
@@ -201,22 +194,25 @@
     }
   }
 }</code></pre>
-    <p>Credentials come from environment variables at runtime, never hardcoded in the config file — the same rule we apply to every secret in this codebase, from the chatbot's Groq key to the newsletter's Brevo key. You'll need a Google Ads developer token, a Google Cloud project with the Ads API enabled, and an OAuth client. First connection triggers the standard OAuth consent flow in the browser.</p>
+<p>You need a Google Ads developer token, a Google Cloud project with the Ads API enabled, and an OAuth client. Keep the credentials in environment variables, never in the file. The first connection opens the usual OAuth consent screen.</p>
+<h2>What we use it for</h2>
+<ul>
+<li><strong>Keyword research.</strong> We query <code>keyword_view</code> and <code>search_term_view</code> for the terms our clients search for. That helps us choose blog topics as well as ad copy.</li>
+<li><strong>Campaign audits.</strong> Quality Score, CTR and spend side by side, before deciding where the budget goes.</li>
+<li><strong>Landing pages.</strong> Which search terms convert, and which ones land on a page that doesn't answer them.</li>
+</ul>
+<p>The same data also feeds our SEO. A term with volume and a high CPC may deserve a section on the site. A specific question with little competition may deserve a post.</p>
+<p>When something needs to change, a person changes it in Google Ads.</p>
+<h2>Should you use it?</h2>
+<p>If you already work with an MCP client and have Ads API access, yes. It's quick to set up and the risk is low. And if you're evaluating another tool that gives an agent <em>write</em> access to ad spend, ask what happens when it gets something wrong at 2 AM.</p>
 
-    <h2>What we use it for</h2>
-    <ul>
-      <li><strong>Keyword research</strong> — querying <code>keyword_view</code> and <code>search_term_view</code> for volume and CPC on terms relevant to Platform Engineering, FinOps, and DevOps consulting, to inform both blog topics and ad copy.</li>
-      <li><strong>Campaign auditing</strong> — pulling Quality Score, CTR, and spend by campaign before deciding where budget goes, instead of eyeballing the Ads UI.</li>
-      <li><strong>Landing page alignment</strong> — checking which search terms actually convert against which landing sections exist on the site, to close content gaps.</li>
-    </ul>
-    <p>Any decision that follows — pausing a campaign, raising a bid, shipping new ad copy — still happens by hand in the Google Ads UI. The MCP server informs that decision; it doesn't make it.</p>
-
-    <h2>Where this fits with organic SEO</h2>
-    <p>Paid and organic aren't separate workstreams here. The keyword data this server surfaces feeds the same meta descriptions, headings, and structured data (<code>BlogPosting</code>, <code>Organization</code>, <code>LocalBusiness</code>) that drive this site's organic ranking — a single research pass covers both. If a term has strong CPC and search volume, it's a candidate for a landing section; if it's a long-tail question with low competition, it's a candidate for a blog post like this one. It's the same principle behind treating <a href="/blog/platform-engineering-finops-2026/" class="text-sky-light hover:underline">FinOps as a shared discipline</a> instead of a siloed cost-review meeting — one data source, multiple teams pulling from it.</p>
-
-    <h2>Conclusion</h2>
-    <p>Read-only MCP servers are becoming the sane default for AI agents that touch anything with financial consequences — ad accounts, billing APIs, production databases. Google Ads MCP is a clean example of that pattern done right: real diagnostic power, zero write surface. If your team is letting an AI agent anywhere near ad spend, read-only should be the starting posture, not an afterthought.</p>
-
+    <p class="mt-8 pt-8 border-t border-white/5 text-white/50 text-sm italic">
+      Looking to implement these strategies? Explore our <a href="/#services" class="text-sky-light hover:underline">Cloud & DevOps services</a> or learn more <a href="/about/" class="text-sky-light hover:underline">about UP2CLOUD</a>.
+    </p></div>
+  <div class="flex flex-wrap gap-2 mt-8" id="article-hashtags">
+    <span class="text-sky-light text-sm">#MCP</span>
+    <span class="text-sky-light text-sm">#AIAgents</span>
+    <span class="text-sky-light text-sm">#GoogleAds</span>
   </div>
   </div>
 </article>

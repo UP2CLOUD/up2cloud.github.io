@@ -13,7 +13,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FinOps in Practice: 42% Cloud Cost Cut — UP2CLOUD</title>
-  <meta name="description" content="How UP2CLOUD's FinOps audit — tagging, rightsizing, reserved instances, and spot fleets — saved a global retailer $4,200/month." />
+  <meta name="description" content="A retailer's cloud bill went from about $10,000 to $5,800 a month in six weeks. What we found, and the order we fixed it in." />
   <meta name="keywords" content="FinOps, cloud cost optimisation, AWS cost reduction, GCP billing, cloud waste, cloud sprawl, reserved instances, rightsizing" />
   <meta property="og:title" content="FinOps in Practice: 42% Cloud Cost Cut — UP2CLOUD" />
   <meta property="og:type" content="article" />
@@ -68,7 +68,7 @@
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": "FinOps in Practice: How We Reduced Cloud Costs by 42% for a Global Retailer",
-    "description": "How UP2CLOUD's FinOps audit methodology — tagging strategy, rightsizing, reserved instances, and spot fleets — delivered $4,200/month in cloud savings for a global retailer.",
+    "description": "A retailer's cloud bill went from about $10,000 to $5,800 a month in six weeks. What we found, and the order we fixed it in.",
     "datePublished": "2025-04-08",
     "author": {
       "@type": "Person",
@@ -117,13 +117,13 @@
 }
   </script>
   <meta property="og:image" content="https://up2cloud.tech/assets/img/blog/finops-cloud-cost-reduction-og.png" />
-  <meta property="og:description" content="How UP2CLOUD's FinOps audit — tagging, rightsizing, reserved instances, and spot fleets — saved a global retailer $4,200/month." />
+  <meta property="og:description" content="A retailer's cloud bill went from about $10,000 to $5,800 a month in six weeks. What we found, and the order we fixed it in." />
   <meta name="author" content="César Nogueira" />
   <meta property="article:author" content="https://up2cloud.tech/about/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@up2cloud" />
   <meta name="twitter:title" content="FinOps in Practice: 42% Cloud Cost Cut — UP2CLOUD" />
-  <meta name="twitter:description" content="How UP2CLOUD's FinOps audit — tagging, rightsizing, reserved instances, and spot fleets — saved a global retailer $4,200/month." />
+  <meta name="twitter:description" content="A retailer's cloud bill went from about $10,000 to $5,800 a month in six weeks. What we found, and the order we fixed it in." />
   <meta name="twitter:image" content="https://up2cloud.tech/assets/img/blog/finops-cloud-cost-reduction-og.png" />
 </head>
 <body>
@@ -177,7 +177,7 @@
       </div>
       <span>April 8, 2025</span>
       <span>·</span>
-      <span>7 <span data-i18n="blog_min_read">min read</span></span>
+      <span>2 <span data-i18n="blog_min_read">min read</span></span>
     </div>
     <!-- Stats row -->
     <div class="grid grid-cols-3 gap-4 mb-8">
@@ -211,70 +211,38 @@
 <article class="py-12" style="background:#0F172A">
   <div class="max-w-3xl mx-auto px-6 prose reveal">
   <div id="article-body-content">
-    <p>
-      When a global fashion retailer came to UP2CLOUD, their cloud bill had grown 140% in two years — yet their business had grown only 40%. The culprit wasn't rapid scaling. It was <strong>cloud sprawl</strong>: years of ad-hoc provisioning, forgotten environments, and an absence of governance. Within six weeks, we cut their monthly bill by 42%, saving $4,200 every month — and the changes kept compounding.
-    </p>
+<p>A global fashion retailer came to us with a cloud bill that had grown 140% in two years. The business had grown 40%. Six weeks later the bill was 42% lower, from about $10,000 to $5,800 a month.</p>
+<p>There was no clever trick. This is what we found and the order we fixed it in.</p>
+<h2>What we found</h2>
+<ul class="reveal-list">
+<li><strong>Forgotten machines.</strong> 37 instances with no traffic for over 90 days, including two full staging environments left over from a launch.</li>
+<li><strong>No owner.</strong> 61% of resources had no tag for team, environment or cost centre.</li>
+<li><strong>Oversized VMs.</strong> Average production CPU was 12%. Plenty of <code>n1-standard-8</code> were doing the work of an <code>n1-standard-2</code>.</li>
+<li><strong>On-demand everything.</strong> Databases running 24/7 for more than a year, at full price.</li>
+</ul>
+<h2>What we did, in order</h2>
+<h3>1. Tags first</h3>
+<p>You can't cut what you can't attribute. We defined <code>env</code>, <code>team</code>, <code>cost-centre</code>, <code>managed-by</code> and <code>last-reviewed</code>, and put them in the Terraform modules. For what already existed, we crossed GCP Asset Inventory with AWS Config to work out who owned what.</p>
+<h3>2. Rightsizing</h3>
+<p>We used GCP Recommender and AWS Compute Optimizer, with one conservative rule: only downsize when P99 CPU stayed under 30% for 30 days. That step alone cut compute spend by 28%.</p>
+<h3>3. Commitments</h3>
+<p>Only then did we buy one-year CUDs on GCP and Reserved Instances on AWS, for another 35% off those workloads. Do it the other way round and you spend a year paying for machines you didn't need.</p>
+<h3>4. Spot for batch</h3>
+<p>Nightly ETL and ML training can be interrupted, so they moved to Spot with automatic restart. Batch cost fell 74%.</p>
+<h3>5. Keeping it that way</h3>
+<p>Budget alerts at 80% and 100%, AWS Cost Anomaly Detection, and everything in Terraform. If a mandatory tag is missing, OPA Conftest fails the plan.</p>
+<h2>The result</h2>
+<p>$4,200 a month, or $50,400 a year. The part I care about more is the last step. Without it, the waste comes back.</p>
+<p>If you want to start on your own, list the instances with no traffic in the last 90 days. It's a quick report to run, and usually where the first saving is.</p>
 
-    <h2>The Problem: Invisible Cloud Waste</h2>
-    <p>
-      Cloud waste is insidious precisely because it hides in plain sight. Most organisations don't have a single runaway workload — they have hundreds of small inefficiencies that collectively drain millions. In this client's case, a GCP + AWS audit revealed four categories of waste:
-    </p>
-    <ul class="reveal-list">
-      <li><strong>Zombie resources</strong> — 37 compute instances that hadn't served traffic in over 90 days, including two full staging environments nobody had decommissioned after a product launch.</li>
-      <li><strong>Untagged workloads</strong> — 61% of resources had no cost-centre, environment, or owner tag, making it impossible to attribute spend or enforce budgets.</li>
-      <li><strong>Over-provisioned instances</strong> — Average CPU utilisation across production was 12%. Dozens of n1-standard-8 VMs were doing the work of n1-standard-2s.</li>
-      <li><strong>On-demand pricing for predictable workloads</strong> — Every long-running database and application server was paying on-demand rates despite running 24/7 for over a year.</li>
-    </ul>
-
-    <h2>The UP2CLOUD FinOps Audit Methodology</h2>
-    <p>
-      Our FinOps audit is a structured five-phase engagement designed to surface, quantify, and remediate waste — without disrupting running services. Here's how each phase played out.
-    </p>
-
-    <h3>Phase 1 — Inventory &amp; Tagging Strategy</h3>
-    <p>
-      Before you can optimise, you need visibility. We deployed a <strong>tagging taxonomy</strong> across all GCP projects and AWS accounts: <code>env</code> (prod/staging/dev), <code>team</code>, <code>cost-centre</code>, <code>managed-by</code> (terraform/manual), and <code>last-reviewed</code>. Terraform modules were updated to enforce tags at creation time. For existing untagged resources, we ran a GCP Asset Inventory export and cross-referenced it with AWS Config to auto-classify resources by usage pattern.
-    </p>
-
-    <h3>Phase 2 — Rightsizing</h3>
-    <p>
-      Using <strong>GCP Recommender</strong> and <strong>AWS Compute Optimizer</strong>, we generated a rightsizing report for every instance family. We applied a conservative approach: only downsize instances where the P99 CPU utilisation over 30 days was below 30%. This eliminated risk while still capturing the bulk of waste. The result was a migration from 40 over-provisioned VM families to appropriately sized equivalents — reducing compute spend by 28% in isolation.
-    </p>
-
-    <h3>Phase 3 — Reserved Instances &amp; Committed Use Discounts</h3>
-    <p>
-      After rightsizing, we could commit to steady-state capacity with confidence. We purchased <strong>1-year Committed Use Discounts (CUDs)</strong> on GCP for the production database fleet and <strong>1-year Reserved Instances</strong> on AWS for the application tier. This alone delivered a further 35% discount on the committed workloads. The principle: never buy commitments before rightsizing, or you lock in waste.
-    </p>
-
-    <h3>Phase 4 — Spot &amp; Preemptible Fleets for Batch Workloads</h3>
-    <p>
-      The client ran nightly ETL jobs and ML training pipelines on on-demand instances. These were perfect candidates for <strong>GCP Preemptible VMs</strong> and <strong>AWS Spot Instances</strong> — workloads that tolerate interruption in exchange for up to 80% cost reduction. We wrapped them in a managed instance group with automatic restart logic, and the total cost of batch processing dropped by 74%.
-    </p>
-
-    <h3>Phase 5 — Continuous Governance with Terraform &amp; Budget Alerts</h3>
-    <p>
-      Point-in-time savings decay without governance. We implemented <strong>GCP Budget Alerts</strong> at the project level (80% and 100% thresholds) and <strong>AWS Cost Anomaly Detection</strong> for every service. All infrastructure was migrated to Terraform with enforced tagging policies using <strong>OPA Conftest</strong> in the CI/CD pipeline — any resource missing mandatory tags fails the plan before it reaches apply.
-    </p>
-
-    <h2>Tools Used</h2>
-    <ul class="reveal-list">
-      <li><strong>GCP Billing &amp; Recommender</strong> — cost visibility, rightsizing recommendations</li>
-      <li><strong>AWS Cost Explorer &amp; Compute Optimizer</strong> — spend analysis, instance recommendations</li>
-      <li><strong>Terraform + OPA Conftest</strong> — infrastructure as code, policy enforcement</li>
-      <li><strong>GCP Asset Inventory + AWS Config</strong> — resource discovery and compliance</li>
-      <li><strong>PagerDuty + Slack</strong> — budget alert routing and notifications</li>
-    </ul>
-
-    <h2>Results After 6 Weeks</h2>
-    <p>
-      The combined impact of all five phases delivered a <strong>42% reduction in monthly cloud spend</strong> — from approximately $10,000/month to $5,800/month, a saving of $4,200 every month. Annualised, that's $50,400 returned to the business. More importantly, the client now has a governance framework that prevents the drift from recurring: tagged resources, committed budgets, enforced Terraform policies, and automated anomaly detection.
-    </p>
-    <p>
-      Cloud cost optimisation is not a one-time project. It's an ongoing discipline — FinOps. The organisations that treat it as such consistently outperform peers by maintaining lean cloud estates that scale efficiently as the business grows.
-    </p>
     <p class="mt-8 pt-8 border-t border-white/5 text-white/50 text-sm italic">
       Looking to implement these strategies? Explore our <a href="/#services" class="text-sky-light hover:underline">Cloud & DevOps services</a> or learn more <a href="/about/" class="text-sky-light hover:underline">about UP2CLOUD</a>.
     </p>
+  </div>
+  <div class="flex flex-wrap gap-2 mt-8" id="article-hashtags">
+    <span class="text-sky-light text-sm">#FinOps</span>
+    <span class="text-sky-light text-sm">#CloudCost</span>
+    <span class="text-sky-light text-sm">#Rightsizing</span>
   </div>
 
   <div class="mt-10 pt-8 border-t border-white/5">
@@ -324,8 +292,8 @@
     <div class="grid sm:grid-cols-2 gap-6">
 
       <a href="/blog/platform-engineering-finops-2026/" class="group block bg-white/5 border border-white/10 rounded-xl p-6 hover:border-sky-light/50 transition-all">
-        <span class="text-sky-light text-xs font-bold uppercase tracking-wider mb-2 block">Finops</span>
-        <h3 class="text-white font-heading font-semibold text-lg group-hover:text-sky-light transition-colors line-clamp-2" data-i18n="post_title_platform_engineering_finops_2026">Platform Engineering + FinOps in 2026: How Elite Cloud Teams Reduce Costs Without Slowing Developers</h3>
+        <span class="text-sky-light text-xs font-bold uppercase tracking-wider mb-2 block">FinOps</span>
+        <h3 class="text-white font-heading font-semibold text-lg group-hover:text-sky-light transition-colors line-clamp-2" data-i18n="post_title_platform_engineering_finops_2026">Platform Engineering + FinOps in 2026: Lower Costs Without Slowing Developers</h3>
       </a>
 
       <a href="/blog/cloud-cost-anomaly-detection-ai/" class="group block bg-white/5 border border-white/10 rounded-xl p-6 hover:border-sky-light/50 transition-all">

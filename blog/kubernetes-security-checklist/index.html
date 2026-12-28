@@ -13,7 +13,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kubernetes Security Checklist for 2025 — UP2CLOUD</title>
-  <meta name="description" content="A practical Kubernetes security checklist: RBAC, Pod Security Standards, network policies, secrets management, and runtime security with Falco." />
+  <meta name="description" content="The Kubernetes security checklist we use in production: RBAC, workloads, network, secrets, images, runtime and audit logs." />
   <meta name="keywords" content="Kubernetes security, K8s hardening, container security, Pod Security Standards, RBAC, network policies, Falco, Trivy, OPA Gatekeeper" />
   <meta property="og:title" content="Kubernetes Security Checklist for 2025 — UP2CLOUD" />
   <meta property="og:type" content="article" />
@@ -64,7 +64,7 @@
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": "Kubernetes Security Hardening: A Production Checklist for 2025",
-    "description": "A practical Kubernetes security checklist for 2025: RBAC, Pod Security Standards, network policies, secrets management, supply-chain controls, and runtime threat detection.",
+    "description": "The Kubernetes security checklist we use in production: RBAC, workloads, network, secrets, images, runtime and audit logs.",
     "datePublished": "2025-05-12",
     "author": {
       "@type": "Person",
@@ -113,13 +113,13 @@
 }
   </script>
   <meta property="og:image" content="https://up2cloud.tech/assets/img/blog/kubernetes-security-checklist-og.png" />
-  <meta property="og:description" content="A practical Kubernetes security checklist: RBAC, Pod Security Standards, network policies, secrets management, and runtime security with Falco." />
+  <meta property="og:description" content="The Kubernetes security checklist we use in production: RBAC, workloads, network, secrets, images, runtime and audit logs." />
   <meta name="author" content="César Nogueira" />
   <meta property="article:author" content="https://up2cloud.tech/about/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@up2cloud" />
   <meta name="twitter:title" content="Kubernetes Security Checklist for 2025 — UP2CLOUD" />
-  <meta name="twitter:description" content="A practical Kubernetes security checklist: RBAC, Pod Security Standards, network policies, secrets management, and runtime security with Falco." />
+  <meta name="twitter:description" content="The Kubernetes security checklist we use in production: RBAC, workloads, network, secrets, images, runtime and audit logs." />
   <meta name="twitter:image" content="https://up2cloud.tech/assets/img/blog/kubernetes-security-checklist-og.png" />
 </head>
 <body>
@@ -160,12 +160,12 @@
       <span class="badge" style="background:rgba(234,88,12,.15);color:#FB923C">Security</span>
       <span class="text-white/40 text-sm">May 12, 2025</span>
       <span class="text-white/40 text-sm">·</span>
-      <span class="text-white/40 text-sm">7 <span data-i18n="blog_min_read">min read</span></span>
+      <span class="text-white/40 text-sm">2 <span data-i18n="blog_min_read">min read</span></span>
     </div>
     <h1 id="article-hero-title" class="font-heading font-bold text-4xl sm:text-5xl leading-tight mb-6">
       Kubernetes Security Hardening: A <span class="gradient-text">Production Checklist</span> for 2025
     </h1>
-    <p id="article-hero-lede" class="text-white/60 text-lg leading-relaxed">Running Kubernetes without a security baseline is not a calculated risk — it is an incident waiting to happen. This checklist covers what we verify on every cluster we inherit or build from scratch.</p>
+    <p id="article-hero-lede" class="text-white/60 text-lg leading-relaxed">This is what we check on every cluster we inherit or build from scratch.</p>
     <div class="flex items-center gap-4 mt-8 pt-8 border-t border-white/10">
       <img src="/assets/img/cesar.webp" alt="Cesar A. Nogueira" width="48" height="48" loading="lazy" class="w-12 h-12 shrink-0 rounded-full object-cover" style="object-position:64% 62%" />
       <div>
@@ -187,46 +187,41 @@
 
   <article class="prose reveal">
   <div id="article-body-content">
-    <h2>Why your cluster is probably misconfigured</h2>
-    <p>The majority of Kubernetes security incidents trace back to three root causes: overly permissive RBAC, workloads running as root, and secrets stored as plain environment variables. The Kubernetes default configuration is optimised for flexibility, not security. Hardening requires deliberate choices at every layer.</p>
-
-    <h2>Identity & Access</h2>
-
-    <div class="check-item">
-      <div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
-      <div><strong>RBAC minimum privilege</strong> — Every service account should have exactly the permissions it needs, verified quarterly. Use <code style="background:rgba(255,255,255,.08);padding:.1rem .35rem;border-radius:4px;font-size:.9em">kubectl auth can-i --list --as=system:serviceaccount:ns:sa</code> to audit what each SA can do.</div>
-    </div>
-    <div class="check-item">
-      <div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
-      <div><strong>No cluster-admin for workloads</strong> — If an application requests <code>cluster-admin</code>, that is a red flag requiring architectural review, not a rubber-stamp approval.</div>
-    </div>
-    <div class="check-item">
-      <div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
-      <div><strong>Disable automountServiceAccountToken</strong> — Set <code>automountServiceAccountToken: false</code> on all pods that do not need Kubernetes API access.</div>
-    </div>
-
-    <h2>Workload Security</h2>
-
-    <div class="check-item">
-      <div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
-      <div><strong>Pod Security Standards — Restricted</strong> — Enforce the <code>restricted</code> profile on production namespaces using the built-in Pod Security Admission controller. This blocks privileged containers, host path mounts, and root execution by default.</div>
-    </div>
-    <div class="check-item">
-      <div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
-      <div><strong>Non-root containers</strong> — Set <code>runAsNonRoot: true</code> and <code>runAsUser: 1000</code> in your security context. Most application containers do not need root. Those that claim to do should be investigated.</div>
-    </div>
-    <div class="check-item">
-      <div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
-      <div><strong>Read-only root filesystem</strong> — <code>readOnlyRootFilesystem: true</code> prevents attackers from writing malware to disk after a container escape. Mount writable volumes only where needed (e.g., <code>/tmp</code>).</div>
-    </div>
-    <div class="check-item">
-      <div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
-      <div><strong>Drop ALL capabilities</strong> — <code>capabilities: drop: [ALL]</code> and add back only what you need (<code>NET_BIND_SERVICE</code> for port 80/443, nothing else for most workloads).</div>
-    </div>
-
-    <h2>Network Policies</h2>
-    <p>By default, all pods can talk to all pods. Network policies are your firewall inside the cluster. Every namespace should have a <strong>default-deny ingress and egress</strong> policy, with explicit allow rules for each required communication path:</p>
-    <pre><code>apiVersion: networking.k8s.io/v1
+<h2>Start with the basics</h2>
+<p>Most Kubernetes security incidents come from the same three places: RBAC that's too open, containers running as root, and secrets sitting in environment variables. Kubernetes defaults favour flexibility, so closing these is on you.</p>
+<h2>Identity and access</h2>
+<div class="check-item">
+<div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+<div><strong>Least-privilege RBAC.</strong> Each service account gets only what it uses. Check with <code>kubectl auth can-i --list --as=system:serviceaccount:ns:sa</code>, and repeat every quarter.</div>
+</div>
+<div class="check-item">
+<div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+<div><strong>No cluster-admin for applications.</strong> If an app asks for <code>cluster-admin</code>, talk about the architecture before you approve it.</div>
+</div>
+<div class="check-item">
+<div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+<div><strong>Turn off the automatic token.</strong> Set <code>automountServiceAccountToken: false</code> on every pod that doesn't call the Kubernetes API.</div>
+</div>
+<h2>Workloads</h2>
+<div class="check-item">
+<div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+<div><strong>Pod Security Standards.</strong> Enforce the <code>restricted</code> profile on production namespaces. It blocks privileged containers, host paths and root.</div>
+</div>
+<div class="check-item">
+<div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+<div><strong>Don't run as root.</strong> <code>runAsNonRoot: true</code> and <code>runAsUser: 1000</code>. Most applications work fine. For the ones that don't, find out why.</div>
+</div>
+<div class="check-item">
+<div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+<div><strong>Read-only filesystem.</strong> <code>readOnlyRootFilesystem: true</code> makes life harder for anyone who gets in. Mount <code>/tmp</code> as writable if the app needs it.</div>
+</div>
+<div class="check-item">
+<div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+<div><strong>Drop capabilities.</strong> <code>capabilities: drop: [ALL]</code>, then add back only what breaks. Usually that's <code>NET_BIND_SERVICE</code> or nothing.</div>
+</div>
+<h2>Network</h2>
+<p>By default, every pod can talk to every other pod. Put a default deny in each namespace and open only what's needed:</p>
+<pre><code>apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: default-deny-all
@@ -234,37 +229,32 @@ metadata:
 spec:
   podSelector: {}
   policyTypes: [Ingress, Egress]</code></pre>
-    <p>Then add specific allow policies. A service that only needs to receive traffic from the ingress controller and talk to the database should have exactly two policies — nothing more.</p>
-
-    <h2>Secrets Management</h2>
-
-    <div class="check-item">
-      <div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
-      <div><strong>External Secrets Operator</strong> — Pull secrets from GCP Secret Manager, AWS Secrets Manager, or HashiCorp Vault at pod startup. Kubernetes Secrets are base64-encoded, not encrypted — anyone with etcd access can read them.</div>
-    </div>
-    <div class="check-item">
-      <div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
-      <div><strong>Encrypt etcd at rest</strong> — Enable encryption provider configuration for Secrets in your control plane. On managed clusters (GKE, EKS, AKS), verify that CMEK is enabled.</div>
-    </div>
-
-    <h2>Image Security</h2>
-
-    <div class="check-item">
-      <div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
-      <div><strong>Scan every image in CI</strong> — Trivy or Snyk Container should block builds with Critical CVEs. Do not scan in production — fix upstream.</div>
-    </div>
-    <div class="check-item">
-      <div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
-      <div><strong>Admission controller — OPA Gatekeeper</strong> — Enforce that only images from your approved registry (<code>europe-west1-docker.pkg.dev/my-project/*</code>) can run in production namespaces. Block <code>:latest</code> tags.</div>
-    </div>
-    <div class="check-item">
-      <div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
-      <div><strong>Image signing</strong> — Use Cosign with Sigstore to sign images at build time and verify signatures at admission. Unsigned images should not run in production.</div>
-    </div>
-
-    <h2>Runtime Security</h2>
-    <p><strong>Falco</strong> is the open-source standard for Kubernetes runtime threat detection. It monitors syscalls and generates alerts when a process deviates from expected behaviour — for example, a web server spawning a shell or reading <code>/etc/shadow</code>:</p>
-    <pre><code>- rule: Terminal shell in container
+<p>Remember DNS. Blocking egress without allowing it is the classic way to take your own namespace down.</p>
+<h2>Secrets</h2>
+<div class="check-item">
+<div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+<div><strong>External Secrets Operator.</strong> Keep the source of truth in GCP Secret Manager, AWS Secrets Manager or Vault. A Kubernetes Secret is only base64, which isn't encryption.</div>
+</div>
+<div class="check-item">
+<div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+<div><strong>Encrypt etcd.</strong> Turn on encryption for Secrets. On GKE, EKS and AKS, check whether you're using your own key.</div>
+</div>
+<h2>Images</h2>
+<div class="check-item">
+<div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+<div><strong>Scan in CI.</strong> Trivy or Snyk Container, failing the build on Critical CVEs.</div>
+</div>
+<div class="check-item">
+<div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+<div><strong>Only your registry.</strong> Use OPA Gatekeeper to allow only images from your registry (<code>europe-west1-docker.pkg.dev/my-project/*</code>) and block <code>:latest</code>.</div>
+</div>
+<div class="check-item">
+<div class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+<div><strong>Sign images.</strong> Sign with Cosign at build time and verify at admission.</div>
+</div>
+<h2>Runtime</h2>
+<p>Falco watches syscalls and tells you when a container does something odd, like a web server opening a shell or reading <code>/etc/shadow</code>:</p>
+<pre><code>- rule: Terminal shell in container
   desc: A shell was spawned inside a container
   condition: >
     container and
@@ -275,13 +265,19 @@ spec:
     Shell opened in container (user=%user.name
     container=%container.name pod=%k8s.pod.name)
   priority: WARNING</code></pre>
-    <p>Connect Falco alerts to your SIEM or PagerDuty. A shell spawning in a production container at 03:00 UTC is worth waking someone up for.</p>
+<p>Send it to PagerDuty or your SIEM. A shell in a production container at 3 AM is worth waking someone up for.</p>
+<h2>Audit logs</h2>
+<p>Log <code>RequestResponse</code> for RBAC and service accounts, and <code>Metadata</code> for everything else. For Secrets, stay on <code>Metadata</code>, otherwise the values end up in the log. Keep at least 90 days.</p>
+<h2>If you only have one day</h2>
+<p>Fix RBAC, block root and add the default deny. Then put a quarterly review in the calendar, because clusters drift and new CVEs come out every day.</p>
 
-    <h2>Audit Logging</h2>
-    <p>Enable API server audit logging with a policy that captures all requests at the <code>RequestResponse</code> level for sensitive resources (Secrets, RBAC, ServiceAccounts) and <code>Metadata</code> for everything else. Ship logs to your SIEM within 5 minutes. Retention: 90 days minimum for compliance.</p>
-
-    <h2>The bottom line</h2>
-    <p>Security hardening is not a one-time task — it is an ongoing posture. Run a quarterly RBAC audit, update your Falco rules when you add new workloads, and re-scan images on a schedule even if they have not changed (new CVEs are disclosed daily). The clusters that get compromised are rarely the ones attacked by sophisticated actors — they are the ones that never closed the basics.</p>
+    <p class="mt-8 pt-8 border-t border-white/5 text-white/50 text-sm italic">
+      Looking to implement these strategies? Explore our <a href="/#services" class="text-sky-light hover:underline">Cloud & DevOps services</a> or learn more <a href="/about/" class="text-sky-light hover:underline">about UP2CLOUD</a>.
+    </p></div>
+  <div class="flex flex-wrap gap-2 mt-8" id="article-hashtags">
+    <span class="text-sky-light text-sm">#Kubernetes</span>
+    <span class="text-sky-light text-sm">#CloudSecurity</span>
+    <span class="text-sky-light text-sm">#DevSecOps</span>
   </div>
 
   <div class="mt-10 pt-8 border-t border-white/10">

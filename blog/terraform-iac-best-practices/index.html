@@ -13,7 +13,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terraform at Scale: IaC Best Practices — UP2CLOUD</title>
-  <meta name="description" content="Module structure, remote state, workspace strategy, and policy as code with Sentinel/OPA — managing Terraform at scale without state drift." />
+  <meta name="description" content="How we organise Terraform once several teams and clouds are involved: modules, state, policies, CI and drift." />
   <meta name="keywords" content="Terraform, Infrastructure as Code, IaC, multi-cloud, Terraform modules, remote state, Sentinel, OPA, GitHub Actions, Terraform Cloud" />
   <meta property="og:title" content="Terraform at Scale: IaC Best Practices — UP2CLOUD" />
   <meta property="og:type" content="article" />
@@ -70,7 +70,7 @@
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": "Terraform at Scale: IaC Best Practices for Multi-Cloud Teams",
-    "description": "Module structure, remote state management, workspace strategy, policy as code with Sentinel/OPA, and CI/CD integration for teams managing hundreds of resources.",
+    "description": "How we organise Terraform once several teams and clouds are involved: modules, state, policies, CI and drift.",
     "datePublished": "2025-04-22",
     "author": {
       "@type": "Person",
@@ -119,13 +119,13 @@
 }
   </script>
   <meta property="og:image" content="https://up2cloud.tech/assets/img/blog/terraform-iac-best-practices-og.png" />
-  <meta property="og:description" content="Module structure, remote state, workspace strategy, and policy as code with Sentinel/OPA — managing Terraform at scale without state drift." />
+  <meta property="og:description" content="How we organise Terraform once several teams and clouds are involved: modules, state, policies, CI and drift." />
   <meta name="author" content="César Nogueira" />
   <meta property="article:author" content="https://up2cloud.tech/about/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@up2cloud" />
   <meta name="twitter:title" content="Terraform at Scale: IaC Best Practices — UP2CLOUD" />
-  <meta name="twitter:description" content="Module structure, remote state, workspace strategy, and policy as code with Sentinel/OPA — managing Terraform at scale without state drift." />
+  <meta name="twitter:description" content="How we organise Terraform once several teams and clouds are involved: modules, state, policies, CI and drift." />
   <meta name="twitter:image" content="https://up2cloud.tech/assets/img/blog/terraform-iac-best-practices-og.png" />
 </head>
 <body>
@@ -179,7 +179,7 @@
       </div>
       <span>April 22, 2025</span>
       <span>·</span>
-      <span>8 <span data-i18n="blog_min_read">min read</span></span>
+      <span>2 <span data-i18n="blog_min_read">min read</span></span>
     </div>
     <svg class="hero-diagram" viewBox="0 0 400 90" width="100%" height="90" role="img" aria-label="Diagram of Terraform's layered module structure — resource modules, composition modules, and root configurations — flowing through a policy-gated CI/CD pipeline into production apply">
       <g class="bar" style="animation-delay:.1s" fill="#38BDF8" opacity=".5"><rect x="10" y="50" width="40" height="30" rx="4"/></g>
@@ -199,21 +199,15 @@
 <article class="py-12" style="background:#0F172A">
   <div class="max-w-3xl mx-auto px-6 prose reveal">
   <div id="article-body-content">
-    <p>
-      Terraform is the de-facto standard for cloud infrastructure — but teams that don't adopt disciplined practices early pay a steep tax later: state drift, module sprawl, untestable configurations, and the ever-present fear of <code>terraform apply</code> going wrong in production. This guide distils the patterns we apply across multi-cloud engagements at UP2CLOUD.
-    </p>
-
-    <h2>Module Structure: Think Libraries, Not Scripts</h2>
-    <p>
-      The most common anti-pattern we see is a flat repository: one directory, hundreds of resources, everything tangled together. Treat your Terraform code like a software library with three distinct layers:
-    </p>
-    <ul class="reveal-list">
-      <li><strong>Resource modules</strong> — single-purpose, reusable wrappers around provider resources (e.g., <code>modules/gcs-bucket</code>, <code>modules/rds-instance</code>).</li>
-      <li><strong>Composition modules</strong> — assemble resource modules into meaningful infrastructure units (e.g., <code>modules/web-service</code> that includes an ALB, ASG, and RDS).</li>
-      <li><strong>Root configurations</strong> — environment-specific entry points that call composition modules with environment-specific variables.</li>
-    </ul>
-
-    <pre><code># Repository layout
+<p>Terraform is easy to start and hard to keep tidy. With one person and twenty resources, anything works. With five teams and two clouds, the shortcuts from the first month start to hurt. This is what we standardise in our projects.</p>
+<h2>Three layers of modules</h2>
+<p>The most common problem I find is one folder with hundreds of resources. Split it like this:</p>
+<ul class="reveal-list">
+<li><strong>Resource modules</strong>: one thing each, such as <code>modules/gcs-bucket</code> or <code>modules/rds-instance</code>.</li>
+<li><strong>Composition modules</strong>: combine them into something useful, such as <code>modules/web-service</code> with load balancer, instances and database.</li>
+<li><strong>Environments</strong>: a small folder for prod and another for staging, which only call modules and pass variables.</li>
+</ul>
+<pre><code># Repository layout
 infrastructure/
   modules/
     gcs-bucket/          # Resource module
@@ -227,65 +221,45 @@ infrastructure/
     staging/
       main.tf
       variables.tf</code></pre>
-
-    <h2>Remote State: Never Use Local State in Teams</h2>
-    <p>
-      Local state files and version control do not mix. Use <strong>GCS</strong> or <strong>S3</strong> for remote state with state locking enabled via DynamoDB (AWS) or native GCS locking.
-    </p>
-
-    <pre><code># GCS backend configuration
+<h2>Remote state, always</h2>
+<p>Use GCS or S3, with locking. GCS does it natively. On S3, use <code>use_lockfile</code>. If you still lock with DynamoDB, plan the change, because <a href="https://developer.hashicorp.com/terraform/language/backend/s3" class="text-sky-light hover:underline" target="_blank" rel="noopener noreferrer">HashiCorp has deprecated it</a>.</p>
+<pre><code># GCS: locking is built in
 terraform {
   backend "gcs" {
-    bucket  = "mycompany-tf-state-prod"
-    prefix  = "web-service/prod"
+    bucket = "mycompany-tf-state-prod"
+    prefix = "web-service/prod"
   }
 }
 
-# S3 + DynamoDB backend
+# S3: native locking, Terraform 1.11+
 terraform {
   backend "s3" {
-    bucket         = "mycompany-tf-state"
-    key            = "web-service/prod/terraform.tfstate"
-    region         = "us-east-1"
-    dynamodb_table = "terraform-state-locks"
-    encrypt        = true
+    bucket       = "mycompany-tf-state"
+    key          = "web-service/prod/terraform.tfstate"
+    region       = "us-east-1"
+    use_lockfile = true
+    encrypt      = true
   }
 }</code></pre>
+<p>Keep <strong>one state per service and environment</strong>. With a single giant state, one bad apply blocks everybody.</p>
+<h2>Folders instead of workspaces</h2>
+<p>Workspaces share the same backend, and it's easy to apply to the wrong one. For prod and staging, use separate folders. I keep workspaces for temporary environments.</p>
+<h2>Rules in code</h2>
+<p>A rule that lives in a wiki gets ignored. If you're on HCP Terraform, use Sentinel. Anywhere else, OPA with Conftest is free and runs in any CI:</p>
+<pre><code># Reject new resources without an "env" tag
+package main
 
-    <p>
-      Critical rule: <strong>one state file per environment per service</strong>. Monolithic state files that hold hundreds of resources become blast-radius nightmares — a failed apply can lock your entire infrastructure.
-    </p>
+import rego.v1
 
-    <h2>Workspace Strategy: Environments via Variables, Not Workspaces</h2>
-    <p>
-      Terraform workspaces are often misused for environment separation. The problem: workspaces share backend configuration and are easy to confuse. We recommend <strong>separate root configuration directories per environment</strong> with a shared modules library. Use workspaces only for ephemeral feature environments that mirror a single base configuration.
-    </p>
-
-    <h2>Policy as Code: Sentinel and OPA</h2>
-    <p>
-      Governance without enforcement is just documentation. Two mature policy-as-code solutions integrate with Terraform:
-    </p>
-    <ul class="reveal-list">
-      <li><strong>HashiCorp Sentinel</strong> (Terraform Cloud/Enterprise) — runs policies as a gate between <code>plan</code> and <code>apply</code>. Excellent for organisations already on the HCP stack.</li>
-      <li><strong>OPA Conftest</strong> (open source) — validate Terraform plan JSON against Rego policies in any CI system. Free, flexible, cloud-agnostic.</li>
-    </ul>
-
-    <pre><code># OPA policy: deny resources without required tags
-package terraform
-
-deny[msg] {
-  resource := input.resource_changes[_]
-  resource.change.actions[_] == "create"
+deny contains msg if {
+  some resource in input.resource_changes
+  "create" in resource.change.actions
   not resource.change.after.tags.env
-  msg := sprintf("Resource %v missing required 'env' tag", [resource.address])
+  msg := sprintf("%s is missing the 'env' tag", [resource.address])
 }</code></pre>
-
-    <h2>CI/CD Integration: GitHub Actions + Terraform Cloud</h2>
-    <p>
-      Every <code>terraform plan</code> should run automatically on pull requests; every <code>terraform apply</code> should be gated on merge to main and require approval. Here's a minimal but production-ready GitHub Actions workflow:
-    </p>
-
-    <pre><code>name: Terraform Plan
+<h2>Plan on the PR, apply after the merge</h2>
+<p>The plan runs on every pull request and the reviewer reads it together with the code. Apply only runs on main, with approval.</p>
+<pre><code>name: Terraform Plan
 on:
   pull_request:
     paths: ['infrastructure/**']
@@ -293,50 +267,40 @@ on:
 jobs:
   plan:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infrastructure/environments/prod
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: "1.8.0"
+          terraform_version: "1.11.0"
+          terraform_wrapper: false
           cli_config_credentials_token: ${{ secrets.TF_API_TOKEN }}
-      - name: Terraform Init
-        run: terraform init
-        working-directory: infrastructure/environments/prod
-      - name: Terraform Validate
-        run: terraform validate
-        working-directory: infrastructure/environments/prod
-      - name: OPA Policy Check
-        run: |
-          terraform show -json tfplan.binary | conftest test -
-        working-directory: infrastructure/environments/prod
-      - name: Post Plan to PR
-        uses: actions/github-script@v7
-        with:
-          script: |
-            github.rest.issues.createComment({...})</code></pre>
+      - run: terraform init
+      - run: terraform validate
+      - run: terraform plan -out=tfplan.binary
+      # conftest must be installed on the runner
+      - run: terraform show -json tfplan.binary | conftest test -</code></pre>
+<h2>Drift</h2>
+<p>It happens when someone changes something in the console. Three habits help:</p>
+<ul class="reveal-list">
+<li>Run <code>terraform plan</code> every night and alert on any difference.</li>
+<li>Make the production console read-only for most people.</li>
+<li>If something was created by hand, import it before you change it.</li>
+</ul>
+<h2>With more than one cloud</h2>
+<p>Keep AWS and GCP modules in separate folders, use provider aliases, and pin the Terraform and provider versions in <code>versions.tf</code>. Unpinned providers cause a good share of the "I didn't change anything" plans.</p>
+<p>If you're inheriting a mess, start with the state. Split it and lock it. The rest can happen one module at a time.</p>
 
-    <h2>Avoiding State Drift</h2>
-    <p>
-      State drift occurs when real infrastructure diverges from Terraform state — usually because someone made a console change. Three defences:
-    </p>
-    <ul class="reveal-list">
-      <li><strong>Drift detection runs</strong> — schedule <code>terraform plan</code> nightly and alert on any diff. Terraform Cloud has this built in; for open-source stacks, use a cron-triggered GitHub Actions workflow.</li>
-      <li><strong>Import-first policy</strong> — before touching any resource manually, import it into state first. Document this in your runbooks.</li>
-      <li><strong>Readonly console policies</strong> — restrict IAM/GCP roles so engineers can't modify resources through the console in production environments.</li>
-    </ul>
-
-    <h2>Practical Tips Across Multi-Cloud Setups</h2>
-    <p>
-      When managing GCP and AWS from the same repository, use <strong>provider aliasing</strong> and clearly namespaced modules. Never mix provider-specific resource modules in the same directory. Keep a <code>versions.tf</code> that pins both the Terraform version and all provider versions — provider upgrades are the most common source of unexpected plan diffs in multi-cloud codebases.
-    </p>
-    <p>
-      Terraform at scale rewards investment in module quality and governance tooling. Teams that treat their IaC like a production software codebase — with reviews, tests, policies, and automated checks — spend far less time firefighting drift and far more time shipping value.
-    </p>
-
-  
     <p class="mt-8 pt-8 border-t border-white/5 text-white/50 text-sm italic">
       Looking to implement these strategies? Explore our <a href="/#services" class="text-sky-light hover:underline">Cloud & DevOps services</a> or learn more <a href="/about/" class="text-sky-light hover:underline">about UP2CLOUD</a>.
     </p>
+  </div>
+  <div class="flex flex-wrap gap-2 mt-8" id="article-hashtags">
+    <span class="text-sky-light text-sm">#Terraform</span>
+    <span class="text-sky-light text-sm">#InfrastructureAsCode</span>
+    <span class="text-sky-light text-sm">#DevOps</span>
   </div>
 
   <div class="mt-10 pt-8 border-t border-white/5">
@@ -386,8 +350,8 @@ jobs:
     <div class="grid sm:grid-cols-2 gap-6">
 
       <a href="/blog/platform-engineering-finops-2026/" class="group block bg-white/5 border border-white/10 rounded-xl p-6 hover:border-sky-light/50 transition-all">
-        <span class="text-sky-light text-xs font-bold uppercase tracking-wider mb-2 block">Finops</span>
-        <h3 class="text-white font-heading font-semibold text-lg group-hover:text-sky-light transition-colors line-clamp-2" data-i18n="post_title_platform_engineering_finops_2026">Platform Engineering + FinOps in 2026: How Elite Cloud Teams Reduce Costs Without Slowing Developers</h3>
+        <span class="text-sky-light text-xs font-bold uppercase tracking-wider mb-2 block">FinOps</span>
+        <h3 class="text-white font-heading font-semibold text-lg group-hover:text-sky-light transition-colors line-clamp-2" data-i18n="post_title_platform_engineering_finops_2026">Platform Engineering + FinOps in 2026: Lower Costs Without Slowing Developers</h3>
       </a>
 
       <a href="/blog/cloud-cost-anomaly-detection-ai/" class="group block bg-white/5 border border-white/10 rounded-xl p-6 hover:border-sky-light/50 transition-all">

@@ -6,6 +6,7 @@
       "label": "Platform Engineering",
       "category": "DevOps",
       "badgeClass": "badge-sky",
+      "hashtags": ["PlatformEngineering", "DeveloperExperience", "DevOps"],
       "angles": [
         "Internal Developer Platform design and golden paths",
         "Backstage service catalog and software templates in practice",
@@ -23,6 +24,7 @@
       "label": "DevOps & DevSecOps",
       "category": "Security",
       "badgeClass": "badge-orange",
+      "hashtags": ["DevSecOps", "CloudSecurity", "CICD"],
       "angles": [
         "Supply-chain security: SLSA levels and provenance attestation",
         "Shift-left scanning: SAST, DAST and IaC policy gates",
@@ -41,6 +43,7 @@
       "label": "FinOps & Cloud Economics",
       "category": "FinOps",
       "badgeClass": "badge-green",
+      "hashtags": ["FinOps", "CloudCost", "CloudArchitecture"],
       "angles": [
         "FOCUS specification and multi-cloud cost normalisation",
         "Unit economics: cost per request, per tenant, per feature",
@@ -59,6 +62,7 @@
       "label": "Cloud Platform Architecture",
       "category": "Cloud",
       "badgeClass": "badge-sky",
+      "hashtags": ["CloudArchitecture", "AWS", "GoogleCloud"],
       "angles": [
         "Landing zone design and multi-account governance",
         "Cross-cloud identity federation and workload identity",
@@ -76,6 +80,7 @@
       "label": "Terraform & OpenTofu",
       "category": "DevOps",
       "badgeClass": "badge-sky",
+      "hashtags": ["Terraform", "InfrastructureAsCode", "DevOps"],
       "angles": [
         "State management, backends and drift detection at scale",
         "Module design: composition, versioning and testing",
@@ -93,6 +98,7 @@
       "label": "Kubernetes & GitOps",
       "category": "Cloud",
       "badgeClass": "badge-sky",
+      "hashtags": ["Kubernetes", "GitOps", "PlatformEngineering"],
       "angles": [
         "Progressive delivery with Argo Rollouts or Flagger",
         "Multi-cluster reconciliation patterns with Argo CD or Flux",
@@ -111,6 +117,7 @@
       "label": "CI/CD Engineering",
       "category": "DevOps",
       "badgeClass": "badge-sky",
+      "hashtags": ["CICD", "DevOps", "PlatformEngineering"],
       "angles": [
         "Pipeline performance: caching, parallelism and fan-out",
         "Deployment strategies: blue/green, canary and feature flags",
@@ -128,6 +135,7 @@
       "label": "SRE & Observability",
       "category": "DevOps",
       "badgeClass": "badge-sky",
+      "hashtags": ["SRE", "Observability", "DevOps"],
       "angles": [
         "SLOs, error budgets and burn-rate alerting",
         "OpenTelemetry adoption: traces, metrics and logs correlation",
@@ -145,6 +153,7 @@
       "label": "AI-Assisted Operations",
       "category": "AI",
       "badgeClass": "badge-purple",
+      "hashtags": ["AIOps", "AIAgents", "SRE"],
       "angles": [
         "LLM-assisted incident triage with human-in-the-loop guardrails",
         "Securing AI agents that hold infrastructure credentials",

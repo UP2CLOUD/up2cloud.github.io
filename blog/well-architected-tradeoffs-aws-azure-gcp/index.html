@@ -13,7 +13,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AWS vs Azure Well-Architected Trade-offs — UP2CLOUD</title>
-  <meta name="description" content="AWS pairs principles with a measurement tool; Azure uses a pillar-based matrix. Multi-cloud teams must reconcile both rubrics manually." />
+  <meta name="description" content="AWS, Azure and Google Cloud each have a Well-Architected Framework. Where they match, where they don't, and how to run one review across all three." />
   <meta name="keywords" content="AWS Well-Architected Framework, Azure Well-Architected Framework, AWS Well-Architected Tool, Google Cloud Well-Architected Framework, multi-cloud architecture review, cloud architecture trade-offs, well-architected pillars comparison, FinOps cost optimization pillar, cloud governance framework comparison, platform engineering architecture review" />
   <meta property="og:title" content="AWS vs Azure Well-Architected Trade-offs — UP2CLOUD" />
   <meta property="og:type" content="article" />
@@ -69,8 +69,8 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Well-Architected Across AWS, Azure and GCP: Reconciling the Rubrics",
-  "description": "AWS pairs principles with a measurement tool; Azure uses a pillar-based matrix. Multi-cloud teams must reconcile both rubrics manually.",
+  "headline": "Well-Architected on AWS, Azure and GCP: Same Name, Different Reviews",
+  "description": "AWS, Azure and Google Cloud each have a Well-Architected Framework. Where they match, where they don't, and how to run one review across all three.",
   "datePublished": "2026-12-28",
   "dateModified": "2026-12-28",
   "author": {
@@ -113,20 +113,20 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Well-Architected Across AWS, Azure and GCP: Reconciling the Rubrics",
+      "name": "Well-Architected on AWS, Azure and GCP: Same Name, Different Reviews",
       "item": "https://up2cloud.tech/blog/well-architected-tradeoffs-aws-azure-gcp/"
     }
   ]
 }
   </script>
   <meta property="og:image" content="https://up2cloud.tech/assets/img/og-image.png" />
-  <meta property="og:description" content="AWS pairs principles with a measurement tool; Azure uses a pillar-based matrix. Multi-cloud teams must reconcile both rubrics manually." />
+  <meta property="og:description" content="AWS, Azure and Google Cloud each have a Well-Architected Framework. Where they match, where they don't, and how to run one review across all three." />
   <meta name="author" content="César Nogueira" />
   <meta property="article:author" content="https://up2cloud.tech/about/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@up2cloud" />
   <meta name="twitter:title" content="AWS vs Azure Well-Architected Trade-offs — UP2CLOUD" />
-  <meta name="twitter:description" content="AWS pairs principles with a measurement tool; Azure uses a pillar-based matrix. Multi-cloud teams must reconcile both rubrics manually." />
+  <meta name="twitter:description" content="AWS, Azure and Google Cloud each have a Well-Architected Framework. Where they match, where they don't, and how to run one review across all three." />
   <meta name="twitter:image" content="https://up2cloud.tech/assets/img/og-image.png" />
 </head>
 <body>
@@ -171,7 +171,7 @@
       <span class="badge badge-sky">Cloud</span>
     </div>
     <h1 id="article-hero-title" class="font-heading font-bold text-4xl sm:text-5xl leading-tight text-white mb-6">
-      Well-Architected Across AWS, Azure and GCP: Reconciling the Rubrics
+      Well-Architected on AWS, Azure and GCP: Same Name, Different Reviews
     </h1>
     <div class="flex flex-wrap items-center gap-4 text-sm text-white/50 mb-8">
       <div class="flex items-center gap-3">
@@ -180,7 +180,7 @@
       </div>
       <span>December 28, 2026</span>
       <span>·</span>
-      <span>11 <span data-i18n="blog_min_read">min read</span></span>
+      <span>2 <span data-i18n="blog_min_read">min read</span></span>
     </div>
   </div>
 </section>
@@ -189,16 +189,12 @@
 <article class="py-12" style="background:#0F172A">
   <div class="max-w-3xl mx-auto px-6 prose reveal">
   <div id="article-body-content">
-
-<h2>Why &quot;well-architected&quot; isn&#39;t one standard</h2>
-<p>Ask a platform engineer running review cycles across AWS and Azure whether they follow &quot;the well-architected framework,&quot; and the phrasing already contains the mistake. There isn&#39;t one. AWS and Microsoft each publish a framework under a nearly identical name, and both borrow the same underlying vocabulary — reliability, security, cost, performance, operations — but the resemblance stops at the pillar names. Google Cloud publishes one too, also under the well-architected name, as the <a href="https://docs.cloud.google.com/architecture/framework" class="text-sky-400 hover:text-sky-300 underline" target="_blank" rel="noopener noreferrer nofollow">Google Cloud Well-Architected Framework</a>. Three vendors sharing one label makes it easy to miss how little they agree on once you look past the vocabulary. A team that treats any of these as interchangeable checklists, or worse, assumes a clean improvement plan from one provider proves anything about a workload&#39;s posture on another, is comparing outputs from differently shaped instruments.</p>
-<p>The thesis worth sitting with: AWS and Azure genuinely agree on the <em>spirit</em> of the review. Both explicitly frame it as a structured conversation about trade-offs, not a pass/fail audit. AWS says this outright — the review process is &quot;a constructive conversation about architectural decisions, and is not an audit mechanism,&quot; per the <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" class="text-sky-400 hover:text-sky-300 underline" target="_blank" rel="noopener noreferrer nofollow">AWS Well-Architected Framework</a>. Azure doesn&#39;t use identical language, but its packaging — &quot;quality-driven tenets, architectural decision points, and review tools,&quot; per <a href="https://learn.microsoft.com/en-us/azure/well-architected/" class="text-sky-400 hover:text-sky-300 underline" target="_blank" rel="noopener noreferrer nofollow">Microsoft&#39;s framework overview</a> — implies the same non-punitive intent. Where they diverge is packaging and mechanics: AWS ships a principles document with a companion measurement tool alongside it; Azure leads with a pillar matrix and a browser-based assessment as the primary artifact. This article is about that divergence in mechanics — not a ranking of which vendor does it better.</p>
-<h2>AWS: a principles document paired with a measurement tool</h2>
-<p>The <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" class="text-sky-400 hover:text-sky-300 underline" target="_blank" rel="noopener noreferrer nofollow">AWS Well-Architected Framework</a> organizes around six pillars — operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability. Each pillar is a set of design principles and foundational questions, not a rubric with point values. The framework text is explicit that its purpose is to help you &quot;understand the pros and cons of decisions you make while building systems on AWS&quot; — the artifact is a way of thinking about trade-offs, structured as questions like &quot;how do you manage service quotas and constraints&quot; or &quot;how do you evaluate new services,&quot; not a scorecard with pass thresholds.</p>
-<p>The companion is the <a href="https://docs.aws.amazon.com/wellarchitected/" class="text-sky-400 hover:text-sky-300 underline" target="_blank" rel="noopener noreferrer nofollow">AWS Well-Architected Tool</a>, which is where the framework&#39;s questions become data. You define a <em>workload</em> (a logical unit of components delivering business value), associate one or more <em>lenses</em> (AWS&#39;s term for a framework variant — the core six-pillar lens, plus lenses for serverless, SaaS, machine learning, and others), answer the pillar questions against that workload, and the tool generates an <em>improvement plan</em>: a ranked list of &quot;high risk items&quot; and recommended remediations tied to specific best practices. You can snapshot progress with <em>milestones</em>, letting you diff a workload&#39;s risk profile release over release.</p>
-<p>Crucially, the tool&#39;s output is a risk-weighted list, not a single portable score. Two workloads with the same number of flagged items aren&#39;t necessarily in the same shape — the tool doesn&#39;t collapse the review into one number you can quote externally, and the lens/workload/milestone vocabulary is AWS-specific. That&#39;s worth remembering before the next section, where Azure makes almost the opposite packaging choice — including, as it turns out, a genuine numeric score that AWS&#39;s tool has no equivalent of.</p>
-<h2>Running a workload review with the AWS Well-Architected Tool</h2>
-<p>In practice, most teams driving this from CI or a platform pipeline use the API rather than the console. Creating a workload looks like this:</p>
+<p>AWS, Azure and Google Cloud each have a "Well-Architected Framework". The name is the same, the pillars look alike, and it's tempting to assume that a good review on one says something about the others. It doesn't.</p>
+<p>If your team runs workloads on more than one cloud, these are the differences that matter.</p>
+<h2>AWS: questions and a list of risks</h2>
+<p>The <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" class="text-sky-light hover:underline" target="_blank" rel="noopener noreferrer">AWS framework</a> has six pillars: operational excellence, security, reliability, performance efficiency, cost optimization and sustainability. AWS itself describes the review as "a constructive conversation about architectural decisions" and says it "is not an audit mechanism".</p>
+<p>The <a href="https://docs.aws.amazon.com/wellarchitected/" class="text-sky-light hover:underline" target="_blank" rel="noopener noreferrer">Well-Architected Tool</a> records that conversation. You register a workload, choose the lenses, answer the questions and get an improvement plan with the risks. Milestones let you compare one review with the next.</p>
+<p>You can automate it:</p>
 <pre><code class="language-bash">aws wellarchitected create-workload \
   --workload-name &quot;payments-api-prod&quot; \
   --description &quot;Customer-facing payments API, prod environment&quot; \
@@ -206,38 +202,26 @@
   --aws-regions &quot;us-east-1&quot; \
   --lenses &quot;wellarchitected&quot; \
   --review-owner &quot;platform-team@example.com&quot;</code></pre>
-<p>Here&#39;s a minimal version of the <code>CreateWorkload</code> request payload, showing the same fields in their structured form:</p>
-<pre><code class="language-json">{
-  &quot;WorkloadName&quot;: &quot;payments-api-prod&quot;,
-  &quot;Environment&quot;: &quot;PRODUCTION&quot;,
-  &quot;AwsRegions&quot;: [&quot;us-east-1&quot;],
-  &quot;Lenses&quot;: [&quot;wellarchitected&quot;],
-  &quot;ReviewOwner&quot;: &quot;platform-team@example.com&quot;
-}</code></pre>
-<p>Once a workload exists and its lens questions are answered (typically through the console, though the API supports programmatic answer updates), pulling the resulting recommendations is a read call:</p>
+<p>And read the recommendations for one pillar:</p>
 <pre><code class="language-bash">aws wellarchitected list-lens-review-improvements \
   --workload-id abcd1234ef567890abcd1234ef567890 \
   --lens-alias wellarchitected \
   --pillar-id costOptimization</code></pre>
-<p>That returns improvement items scoped to a single pillar, each tied to a specific best practice ID and a risk rating. This is useful for feeding a dashboard or a periodic review cadence — you can diff improvement-plan output between milestones to show a workload trending down in high-risk items over a quarter.</p>
-<p>What the tool does <em>not</em> do matters as much as what it does. It doesn&#39;t emit a single number you can put in a slide next to a competing cloud&#39;s score — there&#39;s no equivalent of a 0–100 grade. And the lens/workload/pillar taxonomy is AWS&#39;s own vocabulary; nothing in the API maps a <code>pillar-id</code> of <code>costOptimization</code> onto anything Azure exposes natively. If your organization&#39;s reporting expects one comparable score across providers, that score has to be built on top of this data, not read off it.</p>
-<h2>Azure: a pillar-based decision matrix and the Well-Architected Review assessment</h2>
-<p>Azure organizes the same underlying concerns — reliability, security, cost optimization, operational excellence, performance efficiency — into five pillars, but the packaging leads with structure rather than a standalone principles essay. The <a href="https://learn.microsoft.com/en-us/azure/well-architected/pillars" class="text-sky-400 hover:text-sky-300 underline" target="_blank" rel="noopener noreferrer nofollow">Azure Well-Architected Framework pillars</a> page presents a literal matrix: pillar, workload concern, &quot;apply the principles,&quot; and &quot;strike a balance,&quot; with reliability mapped to &quot;resiliency, availability, recovery&quot; and paired against the explicit tension of designing for resilience &quot;while keeping it simple.&quot; The framing treats every pillar as a set of tensions to navigate against the others, and the matrix format makes the trade-offs visible in a single table rather than requiring you to read pillar-by-pillar prose to infer them.</p>
-<p>The operational entry point Microsoft points teams toward is the assessment tool, referenced directly from the <a href="https://learn.microsoft.com/en-us/azure/well-architected/" class="text-sky-400 hover:text-sky-300 underline" target="_blank" rel="noopener noreferrer nofollow">Azure Well-Architected Framework landing page</a> as one of the framework&#39;s core components alongside pillars, workloads, and design essentials. The assessment is a browser-based questionnaire, scoped per workload, that walks through pillar-specific questions and produces a report of guidance and risk areas. Its output is designed to connect into the operational tooling you&#39;re likely already watching — Azure Advisor recommendations for the same subscription. Advisor also rolls those recommendations up into a numeric Advisor score per subscription, a single percentage spanning cost, security, reliability, operational excellence, and performance, per the <a href="https://learn.microsoft.com/en-us/azure/well-architected/pillars" class="text-sky-400 hover:text-sky-300 underline" target="_blank" rel="noopener noreferrer nofollow">Azure Well-Architected Framework pillars</a> page — the closest thing to a portable &quot;grade&quot; anywhere in this comparison. So a gap flagged in the assessment can, in principle, correspond to an actionable, always-on recommendation surfaced elsewhere in the portal, rather than a one-time snapshot that goes stale the moment you close the tab.</p>
-<p>The packaging contrast with AWS is the useful takeaway here, not a judgment of quality. AWS leads with the Framework document — six pillars of principles and questions — and treats the Well-Architected Tool as the secondary, optional mechanism for turning those principles into tracked data. Azure inverts the emphasis: the pillar matrix and the assessment questionnaire are presented as the primary artifact from the first page a reader lands on, with the deeper design-principle prose functioning as supporting reference material underneath. Neither approach is wrong, but a team used to AWS&#39;s &quot;read the principles, then optionally measure&quot; flow will find Azure&#39;s &quot;take the assessment, then read supporting guidance&quot; flow structurally backwards on first encounter — which is exactly the kind of friction that trips up review cycles when the same platform team owns workloads on both clouds.</p>
-<h2>A brief aside: GCP doesn&#39;t converge either</h2>
-<p>The <a href="https://docs.cloud.google.com/architecture/framework" class="text-sky-400 hover:text-sky-300 underline" target="_blank" rel="noopener noreferrer nofollow">Google Cloud Well-Architected Framework</a> is worth a one-paragraph detour, mostly because it shows that a shared name doesn&#39;t mean a shared rubric. It has six pillars — operational excellence; security, privacy, and compliance; reliability; cost optimization; performance optimization; and sustainability — which puts it closer to AWS&#39;s list than to Azure&#39;s five. The mechanics are different again. The framework ships as design guidance, and its landing page points to agent skills that include assessment questions, not to a hosted workload review like the AWS Well-Architected Tool or a questionnaire like Azure&#39;s. The closest operational analog is the family of recommenders under the Active Assist umbrella, which surface cost, security, and performance suggestions for individual resources rather than a workload-level review. The takeaway for an AWS/Azure comparison: a third vendor doesn&#39;t split the difference between the other two — it adds a third shape.</p>
-<h2>Mapping the rubrics: where the pillars line up and where they don&#39;t</h2>
-<p>Laid side by side, the AWS/Azure alignment looks closer than it is. Security, cost optimization, and reliability appear as named pillars (or close synonyms) in both frameworks. Operational excellence appears in both by that exact name. Performance efficiency (AWS) and performance efficiency (Azure) are close enough in scope to treat as equivalent for mapping purposes. GCP&#39;s pillar set covers the same territory, as noted above, and like AWS it has a sustainability pillar. But it names performance &quot;optimization&quot; and puts privacy and compliance in the security pillar&#39;s title, so give it its own column in the mapping rather than assuming it follows AWS.</p>
-<p>The real mismatches sit underneath the shared AWS/Azure names. AWS&#39;s sustainability pillar has no direct named counterpart as a standalone pillar in Azure&#39;s five — Azure addresses environmental efficiency as guidance woven through other pillars rather than as an independently weighted category, so an AWS improvement plan showing sustainability risk items has nothing to reconcile against on Azure without inventing the mapping yourself. Azure&#39;s reliability pillar, per its own matrix, spans &quot;resiliency, availability, recovery&quot; — a scope that on AWS is split across the reliability pillar (fault tolerance, recovery) and pieces of operational excellence (runbooks, operational readiness). A workload flagged clean on Azure reliability could still have gaps that would surface separately under AWS operational excellence, and a naive one-to-one pillar mapping would miss that.</p>
-<p>The conclusion a platform team has to accept: an improvement plan from AWS&#39;s Well-Architected Tool is not evidence of Azure Well-Architected Review compliance, and an Azure Advisor recommendation resolved doesn&#39;t automatically close the analogous AWS finding. Question depth, weighting, and pillar boundaries differ enough that treating one provider&#39;s output as a proxy for another&#39;s review requires an explicit, manually maintained translation — it will never fall out of either framework&#39;s own documentation, because neither was written with that translation in mind.</p>
-<h2>FinOps: the cost dimension every framework references but none owns</h2>
-<p>Every one of these frameworks has a cost pillar, and every one of them, on inspection, points outward rather than owning the practice. AWS&#39;s cost optimization pillar principles orient toward measuring, monitoring, and modeling spend against usage; Azure&#39;s cost optimization pillar frames itself around the tension between spending efficiently and meeting other workload requirements. Neither framework specifies how to actually run showback, build unit economics, or govern budget ownership across teams — that operational machinery lives outside the architecture review entirely.</p>
-<p>That&#39;s the gap the <a href="https://www.finops.org/framework/" class="text-sky-400 hover:text-sky-300 underline" target="_blank" rel="noopener noreferrer nofollow">FinOps Framework</a> fills, and it fills it as a genuinely cloud-agnostic practice rather than a provider-specific add-on. The FinOps Foundation&#39;s framework defines phases (inform, optimize, operate), personas, and — most relevantly here — domains and capabilities around allocation, unit economics, and rate/usage optimization that are built to apply identically whether the underlying spend is on AWS, Azure, or GCP. A tagging taxonomy, a shared definition of &quot;unit cost per transaction,&quot; and a chargeback model don&#39;t need translating between clouds the way pillar questions do, because FinOps was designed from the outset as the cross-cutting layer that architecture frameworks assume exists but don&#39;t provide.</p>
-<p>This is the asymmetry worth internalizing: architecture pillars are provider-specific vocabulary describing genuinely different tooling and question sets underneath similar names, but the cost-management practice referenced by all three is one portable framework with a shared vocabulary. If a platform team is going to standardize anything across providers before attempting to reconcile the rest, cost allocation and tagging discipline is the piece that will actually hold still.</p>
-<h2>A practical reconciliation approach for cross-provider review cycles</h2>
-<p>Given that the pillars won&#39;t converge on their own, the pragmatic move is to build a translation layer once and reuse it every review cycle, rather than re-deriving the mapping ad hoc each time a workload comes up for review.</p>
-<p>Start with an internal mapping table — a spreadsheet or a small YAML file is enough — that maps each provider&#39;s pillar and representative questions onto a shared internal rubric your team controls. Something like this gives reviewers a single reference to check against instead of three framework documents open in separate tabs:</p>
+<p>It won't give you a single score, so there's no number to put next to Azure's.</p>
+<h2>Azure: a matrix and an assessment</h2>
+<p>Azure has <a href="https://learn.microsoft.com/en-us/azure/well-architected/pillars" class="text-sky-light hover:underline" target="_blank" rel="noopener noreferrer">five pillars</a>. There's no separate one for sustainability. The page presents them as a table with the trade-offs in plain sight, such as designing for resilience "while keeping it simple".</p>
+<p>The starting point is a <a href="https://learn.microsoft.com/en-us/azure/well-architected/" class="text-sky-light hover:underline" target="_blank" rel="noopener noreferrer">questionnaire in the browser</a>, one per workload. Azure Advisor complements it with continuous recommendations and a score as a percentage.</p>
+<h2>Google Cloud: guidance and recommenders</h2>
+<p>The <a href="https://docs.cloud.google.com/architecture/framework" class="text-sky-light hover:underline" target="_blank" rel="noopener noreferrer">Google framework</a> has six pillars, close to the AWS list, with privacy and compliance inside the security one. It's mostly design guidance, without a hosted review like the other two. Day to day, what comes closest is Active Assist, which makes suggestions per resource and not per workload.</p>
+<h2>Where the comparison breaks</h2>
+<ul>
+<li><strong>Sustainability</strong> is a pillar on AWS and Google Cloud. On Azure it's spread across the others.</li>
+<li><strong>Reliability</strong> on Azure includes recovery and operational readiness. On AWS, part of that sits in operational excellence.</li>
+<li><strong>Scores</strong> exist in Azure Advisor. The AWS tool has no equivalent.</li>
+</ul>
+<p>In practice, resolving an Advisor recommendation doesn't close the matching finding on AWS, and the other way round is also true.</p>
+<h2>How to run one review across clouds</h2>
+<p>Write down the translation once and reuse it. A YAML file is enough:</p>
 <pre><code class="language-yaml">internal_pillar: reliability_and_resilience
 maps_to:
   aws:
@@ -251,17 +235,22 @@ notes: &gt;
   Azure&#39;s reliability pillar folds in operational readiness questions
   that AWS splits into operational excellence. Reviewers must pull
   from both AWS pillars to get equivalent coverage.</code></pre>
-<p>Second, standardize tagging and cost-allocation metadata across providers independently of the architecture-pillar work — cost-center, environment, and owner tags with consistent keys and values regardless of cloud — so the FinOps layer stays coherent even while the architecture pillars stay provider-specific. This is the one dimension where cross-cloud consistency is actually achievable without inventing a translation layer, because the <a href="https://www.finops.org/framework/" class="text-sky-400 hover:text-sky-300 underline" target="_blank" rel="noopener noreferrer nofollow">FinOps Framework</a> already supplies the shared vocabulary.</p>
-<p>Third, treat each provider&#39;s native tool output — an AWS Well-Architected Tool improvement plan, an Azure Advisor recommendation set, a GCP Active Assist recommender result — as <em>input evidence</em> feeding the internal rubric, not as the review&#39;s conclusion. The tool tells you what that provider&#39;s model flagged in that provider&#39;s vocabulary; your internal rubric is where the trade-off conversation actually happens across the whole estate.</p>
-<p>The frameworks agree on the philosophy — structured trade-off conversation, not audit — which is genuinely useful common ground. But that agreement is at the level of intent, not mechanics, and mechanics are what a review cycle actually runs on. Consistent trade-off reasoning across AWS, Azure, and GCP is something a platform team builds by translation, deliberately and in writing, not something it gets by assuming the frameworks were ever meant to be interchangeable.</p>
-<h2>What to do next</h2>
-<p>Pull up your own workload&#39;s AWS improvement plan or Azure assessment report and try mapping just its top five findings onto the other provider&#39;s pillar language — the gaps you hit are exactly where your internal rubric needs explicit notes. If you run workloads on two or more of these clouds, start the mapping table now, even half-filled, rather than waiting for a &quot;complete&quot; version; it earns its keep the first time a stakeholder asks why an AWS-clean workload shows Azure Advisor findings. And audit your tagging schema for cost-center and environment keys across providers before your next FinOps review — that&#39;s the one layer in this whole comparison you can make genuinely portable today.</p>
+<p>Then treat each provider's report as evidence for <em>your</em> review. The tool tells you what it found. The decision about the trade-off is still yours.</p>
+<h2>Cost is the easy part</h2>
+<p>All three have a cost pillar, but none of them tells you how to do showback or who owns the budget. The <a href="https://www.finops.org/framework/" class="text-sky-light hover:underline" target="_blank" rel="noopener noreferrer">FinOps Framework</a> covers that and works the same on any cloud. If you're going to standardise one thing first, make it the tags: <code>cost-center</code>, <code>environment</code> and <code>owner</code>, with the same keys and values everywhere.</p>
+<h2>Try it with five findings</h2>
+<p>Take the top five findings from your last AWS or Azure review and try to map them to the other cloud. Wherever you get stuck, write a note. That's the first version of your table.</p>
 
     <p class="mt-8 pt-8 border-t border-white/5 text-white/50 text-sm italic">
       Working through this in production? Explore the
       <a href="/#services" class="text-sky-light hover:underline">Cloud &amp; DevOps services</a>
       or read more <a href="/about/" class="text-sky-light hover:underline">about UP2CLOUD</a>.
     </p>
+  </div>
+  <div class="flex flex-wrap gap-2 mt-8" id="article-hashtags">
+    <span class="text-sky-light text-sm">#CloudArchitecture</span>
+    <span class="text-sky-light text-sm">#AWS</span>
+    <span class="text-sky-light text-sm">#Azure</span>
   </div>
   </div>
 </article>
@@ -281,8 +270,8 @@ notes: &gt;
     <div class="grid sm:grid-cols-2 gap-6">
 
       <a href="/blog/platform-engineering-finops-2026/" class="group block bg-white/5 border border-white/10 rounded-xl p-6 hover:border-sky-light/50 transition-all">
-        <span class="text-sky-light text-xs font-bold uppercase tracking-wider mb-2 block">Finops</span>
-        <h3 class="text-white font-heading font-semibold text-lg group-hover:text-sky-light transition-colors line-clamp-2" data-i18n="post_title_platform_engineering_finops_2026">Platform Engineering + FinOps in 2026: How Elite Cloud Teams Reduce Costs Without Slowing Developers</h3>
+        <span class="text-sky-light text-xs font-bold uppercase tracking-wider mb-2 block">FinOps</span>
+        <h3 class="text-white font-heading font-semibold text-lg group-hover:text-sky-light transition-colors line-clamp-2" data-i18n="post_title_platform_engineering_finops_2026">Platform Engineering + FinOps in 2026: Lower Costs Without Slowing Developers</h3>
       </a>
 
       <a href="/blog/cloud-cost-anomaly-detection-ai/" class="group block bg-white/5 border border-white/10 rounded-xl p-6 hover:border-sky-light/50 transition-all">
