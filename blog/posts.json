@@ -1,13 +1,30 @@
 [
   {
+    "slug": "github-actions-caching-fanout-concurrency",
+    "title": "Speeding Up GitHub Actions Without Breaking Build Integrity",
+    "excerpt": "Caching, matrix fan-out, and concurrency controls cut GitHub Actions runtime, but each introduces its own cache-poisoning or stale-artifact risk to manage.",
+    "date": "2026-12-30",
+    "category": "DevOps",
+    "badgeClass": "badge-sky",
+    "hashtags": [
+      "CICD",
+      "DevOps",
+      "PlatformEngineering"
+    ],
+    "featured": true
+  },
+  {
     "slug": "well-architected-tradeoffs-aws-azure-gcp",
     "title": "Well-Architected on AWS, Azure and GCP: Same Name, Different Reviews",
     "excerpt": "AWS, Azure and Google Cloud each have a Well-Architected Framework. Where they match, where they don't, and how to run one review across all three.",
     "date": "2026-12-28",
     "category": "Cloud",
     "badgeClass": "badge-sky",
-    "featured": true,
-    "hashtags": ["CloudArchitecture", "AWS", "Azure"]
+    "hashtags": [
+      "CloudArchitecture",
+      "AWS",
+      "Azure"
+    ]
   },
   {
     "slug": "google-ads-mcp-ai-marketing-ops",
@@ -16,7 +33,11 @@
     "date": "2026-09-02",
     "category": "AI",
     "badgeClass": "badge-purple",
-    "hashtags": ["MCP", "AIAgents", "GoogleAds"]
+    "hashtags": [
+      "MCP",
+      "AIAgents",
+      "GoogleAds"
+    ]
   },
   {
     "slug": "openclaw-autonomous-infra-ops",
@@ -25,7 +46,11 @@
     "date": "2026-05-09",
     "category": "AI",
     "badgeClass": "badge-purple",
-    "hashtags": ["AIOps", "AIAgents", "SRE"]
+    "hashtags": [
+      "AIOps",
+      "AIAgents",
+      "SRE"
+    ]
   },
   {
     "slug": "platform-engineering-finops-2026",
@@ -34,7 +59,11 @@
     "date": "2026-05-08",
     "category": "FinOps",
     "badgeClass": "badge-green",
-    "hashtags": ["FinOps", "PlatformEngineering", "CloudCost"]
+    "hashtags": [
+      "FinOps",
+      "PlatformEngineering",
+      "CloudCost"
+    ]
   },
   {
     "slug": "cloud-cost-anomaly-detection-ai",
@@ -43,7 +72,11 @@
     "date": "2026-05-08",
     "category": "FinOps",
     "badgeClass": "badge-green",
-    "hashtags": ["FinOps", "CloudCost", "AIOps"]
+    "hashtags": [
+      "FinOps",
+      "CloudCost",
+      "AIOps"
+    ]
   },
   {
     "slug": "finops-cloud-cost-reduction",
@@ -52,7 +85,11 @@
     "date": "2025-04-08",
     "category": "FinOps",
     "badgeClass": "badge-green",
-    "hashtags": ["FinOps", "CloudCost", "Rightsizing"]
+    "hashtags": [
+      "FinOps",
+      "CloudCost",
+      "Rightsizing"
+    ]
   },
   {
     "slug": "terraform-iac-best-practices",
@@ -61,7 +98,11 @@
     "date": "2025-04-22",
     "category": "DevOps",
     "badgeClass": "badge-sky",
-    "hashtags": ["Terraform", "InfrastructureAsCode", "DevOps"]
+    "hashtags": [
+      "Terraform",
+      "InfrastructureAsCode",
+      "DevOps"
+    ]
   },
   {
     "slug": "ai-incident-response-automation",
@@ -70,7 +111,11 @@
     "date": "2025-05-05",
     "category": "AI",
     "badgeClass": "badge-purple",
-    "hashtags": ["AIOps", "IncidentResponse", "SRE"]
+    "hashtags": [
+      "AIOps",
+      "IncidentResponse",
+      "SRE"
+    ]
   },
   {
     "slug": "kubernetes-security-checklist",
@@ -79,7 +124,11 @@
     "date": "2025-05-12",
     "category": "Security",
     "badgeClass": "badge-orange",
-    "hashtags": ["Kubernetes", "CloudSecurity", "DevSecOps"]
+    "hashtags": [
+      "Kubernetes",
+      "CloudSecurity",
+      "DevSecOps"
+    ]
   },
   {
     "slug": "platform-engineering-vs-devops",
@@ -88,7 +137,11 @@
     "date": "2025-05-19",
     "category": "DevOps",
     "badgeClass": "badge-sky",
-    "hashtags": ["PlatformEngineering", "DevOps", "DeveloperExperience"]
+    "hashtags": [
+      "PlatformEngineering",
+      "DevOps",
+      "DeveloperExperience"
+    ]
   },
   {
     "slug": "devsecops-business-case",
@@ -97,6 +150,10 @@
     "date": "2025-05-26",
     "category": "Security",
     "badgeClass": "badge-orange",
-    "hashtags": ["DevSecOps", "CloudSecurity", "CICD"]
+    "hashtags": [
+      "DevSecOps",
+      "CloudSecurity",
+      "CICD"
+    ]
   }
 ]
