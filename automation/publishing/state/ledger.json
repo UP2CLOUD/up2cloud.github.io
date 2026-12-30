@@ -1,19 +1,179 @@
 {
-  "version": 2147,
-  "updatedAt": "2026-09-09T02:18:09.744Z",
+  "version": 2169,
+  "updatedAt": "2026-12-30T06:01:23.704Z",
   "lastSuccessfulPublicationAt": null,
   "lock": null,
   "runs": [
     {
+      "runId": "run_20261230054745_7f988f",
+      "mode": "draft",
+      "trigger": "schedule",
+      "status": "succeeded",
+      "topic": "cicd",
+      "createdAt": "2026-12-30T05:47:45.749Z",
+      "updatedAt": "2026-12-30T06:01:23.697Z",
+      "completedAt": "2026-12-30T06:01:23.695Z",
+      "error": null,
+      "stages": {
+        "select_topic": {
+          "status": "succeeded",
+          "attempts": 1,
+          "startedAt": "2026-12-30T05:47:45.757Z",
+          "completedAt": "2026-12-30T05:47:45.771Z",
+          "error": null,
+          "output": {
+            "keys": [
+              "domainId",
+              "domain",
+              "angle",
+              "selectionReason"
+            ],
+            "size": 593
+          }
+        },
+        "research": {
+          "status": "succeeded",
+          "attempts": 1,
+          "startedAt": "2026-12-30T05:47:45.780Z",
+          "completedAt": "2026-12-30T05:48:41.401Z",
+          "error": null,
+          "output": {
+            "keys": [
+              "sources",
+              "rejected",
+              "context",
+              "authoritativeCount"
+            ],
+            "size": 105652
+          }
+        },
+        "brief": {
+          "status": "succeeded",
+          "attempts": 1,
+          "startedAt": "2026-12-30T05:48:41.406Z",
+          "completedAt": "2026-12-30T05:49:09.057Z",
+          "error": null,
+          "output": {
+            "keys": [
+              "workingTitle",
+              "thesis",
+              "readerProblem",
+              "keyFacts",
+              "outOfScope"
+            ],
+            "size": 3373
+          }
+        },
+        "draft": {
+          "status": "succeeded",
+          "attempts": 1,
+          "startedAt": "2026-12-30T05:49:09.067Z",
+          "completedAt": "2026-12-30T05:51:03.360Z",
+          "error": null,
+          "output": {
+            "keys": [
+              "outline",
+              "body"
+            ],
+            "size": 19331
+          }
+        },
+        "review": {
+          "status": "succeeded",
+          "attempts": 1,
+          "startedAt": "2026-12-30T05:51:03.366Z",
+          "completedAt": "2026-12-30T05:56:00.341Z",
+          "error": null,
+          "output": {
+            "keys": [
+              "findings",
+              "applied",
+              "body"
+            ],
+            "size": 23944
+          }
+        },
+        "validate": {
+          "status": "succeeded",
+          "attempts": 1,
+          "startedAt": "2026-12-30T05:56:00.347Z",
+          "completedAt": "2026-12-30T06:01:13.427Z",
+          "error": null,
+          "output": {
+            "keys": [
+              "passed",
+              "blocking",
+              "warnings",
+              "findings",
+              "contentHash",
+              "words",
+              "authoritativeCitations",
+              "recheckFindings",
+              "body"
+            ],
+            "size": 25858
+          }
+        },
+        "localize": {
+          "status": "succeeded",
+          "attempts": 1,
+          "startedAt": "2026-12-30T06:01:13.433Z",
+          "completedAt": "2026-12-30T06:01:20.594Z",
+          "error": null,
+          "output": {
+            "keys": [
+              "bundle",
+              "problems"
+            ],
+            "size": 1182
+          }
+        },
+        "publish_blog": {
+          "status": "succeeded",
+          "attempts": 1,
+          "startedAt": "2026-12-30T06:01:20.599Z",
+          "completedAt": "2026-12-30T06:01:23.691Z",
+          "error": null,
+          "output": {
+            "keys": [
+              "branch",
+              "sha",
+              "prNumber",
+              "prUrl",
+              "blogUrl",
+              "merged"
+            ],
+            "size": 308
+          }
+        },
+        "verify_deployment": {
+          "status": "pending",
+          "attempts": 0,
+          "startedAt": null,
+          "completedAt": null,
+          "error": null,
+          "output": null
+        },
+        "publish_linkedin": {
+          "status": "pending",
+          "attempts": 0,
+          "startedAt": null,
+          "completedAt": null,
+          "error": null,
+          "output": null
+        }
+      }
+    },
+    {
       "runId": "run_20260909015810_0ed14a",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-09T01:58:10.067Z",
       "updatedAt": "2026-09-09T02:18:09.735Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-09T02:18:09.735Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -158,12 +318,12 @@
       "runId": "run_20260908202608_c2efc5",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-08T20:26:08.149Z",
       "updatedAt": "2026-09-08T21:02:02.299Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-08T21:02:02.299Z",
+      "error": "Quality gates blocked publication:\n  [review] Factually wrong claim about Azure Advisor: the draft states 'no OperationalExcellence category exists in Advisor' and calls it 'a structural hole.' Azure Advisor has five recommendation categories — Cost, Security, Reliability (formerly HighAvailability), Operational Excellence, and Performance. Operational Excellence has been an Advisor category for years. The CLI comment '# (no OperationalExcellence category exists in Advisor)' is also wrong, and `az advisor recommendation list --category OperationalExcellence` is a valid invocation.\n  [review] The Advisor error propagates into the rest of the article: the YAML tracking example sources the `operations` pillar from the Well-Architected assessment specifically 'because Advisor lacks it,' and th",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -289,12 +449,12 @@
       "runId": "run_20260908153438_3c7b64",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-08T15:34:38.004Z",
       "updatedAt": "2026-09-08T15:59:51.499Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-08T15:59:51.499Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -439,12 +599,12 @@
       "runId": "run_20260908101343_15e6a5",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-08T10:13:43.076Z",
       "updatedAt": "2026-09-08T10:33:28.946Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-08T10:33:28.946Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -589,12 +749,12 @@
       "runId": "run_20260908015227_1b6063",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-08T01:52:27.367Z",
       "updatedAt": "2026-09-08T02:06:09.036Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-08T02:06:09.036Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -739,12 +899,12 @@
       "runId": "run_20260907205313_d5869a",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-07T20:53:13.137Z",
       "updatedAt": "2026-09-07T20:57:21.596Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-07T20:57:21.596Z",
+      "error": "Quality gates blocked publication:\n  [review] The draft mentions that private connectivity can be vulnerable to data breaches and unauthorized access if not properly configured or secured, but it does not provide enough information on how to mitigate these risks.",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -870,12 +1030,12 @@
       "runId": "run_20260907164721_446ce9",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-07T16:47:21.121Z",
       "updatedAt": "2026-09-07T17:08:25.725Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-07T17:08:25.725Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -1020,12 +1180,12 @@
       "runId": "run_20260907105654_3a3ab8",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-07T10:56:54.986Z",
       "updatedAt": "2026-09-07T11:34:04.602Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-07T11:34:04.602Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -1170,12 +1330,12 @@
       "runId": "run_20260907014107_6d1285",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-07T01:41:07.319Z",
       "updatedAt": "2026-09-07T01:56:23.843Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-07T01:56:23.843Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -1320,12 +1480,12 @@
       "runId": "run_20260906194236_7da151",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-06T19:42:36.843Z",
       "updatedAt": "2026-09-06T20:08:53.790Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-06T20:08:53.790Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -1470,12 +1630,12 @@
       "runId": "run_20260906143306_fa2277",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-06T14:33:06.710Z",
       "updatedAt": "2026-09-06T15:14:05.710Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-06T15:14:05.710Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -1620,12 +1780,12 @@
       "runId": "run_20260906095048_026d14",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-06T09:50:48.647Z",
       "updatedAt": "2026-09-06T10:11:46.341Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-06T10:11:46.341Z",
+      "error": "Run ended without recording an outcome",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -1751,12 +1911,12 @@
       "runId": "run_20260906014404_992187",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-06T01:44:04.461Z",
       "updatedAt": "2026-09-06T02:12:51.450Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-06T02:12:51.450Z",
+      "error": "Quality gates blocked publication:\n  [review] The RDS section claims flipping `multi_az` to true gives 'automatic failover in seconds.' AWS's own documentation states RDS Multi-AZ (non-Aurora) failover typically completes in 60–120 seconds, not 'seconds' in the sub-10-second sense the phrasing implies. This is a specific, checkable technical claim that's off by roughly an order of magnitude.",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -1882,12 +2042,12 @@
       "runId": "run_20260905194007_b3902f",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-05T19:40:07.049Z",
       "updatedAt": "2026-09-05T19:58:49.247Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-05T19:58:49.247Z",
+      "error": "git push failed: To https://github.com/UP2CLOUD/up2cloud.github.io\n ! [rejected]        automation/blog-2026-09-05-landing-zone-design-multi-account-governance -> automation/blog-2026-09-05-landing-zone-design-multi-account-governance (non-fast-forward)\nerror: failed to push some refs to 'https://github.com/UP2CLOUD/up2cloud.github.io'\nhint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the remote changes,\nhint: use 'git pull' before",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -2032,12 +2192,12 @@
       "runId": "run_20260905140840_ca21b9",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-05T14:08:40.140Z",
       "updatedAt": "2026-09-05T14:25:00.201Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-05T14:25:00.201Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -2182,12 +2342,12 @@
       "runId": "run_20260905093559_0349cb",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-05T09:35:59.559Z",
       "updatedAt": "2026-09-05T10:11:33.293Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-05T10:11:33.293Z",
+      "error": "Model did not return valid JSON (stop_reason=length, request-id=undefined): unbalanced JSON object",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -2313,12 +2473,12 @@
       "runId": "run_20260905014918_20c173",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-05T01:49:18.278Z",
       "updatedAt": "2026-09-05T02:05:50.653Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-05T02:05:50.653Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -2463,12 +2623,12 @@
       "runId": "run_20260904195951_7f8799",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-04T19:59:51.395Z",
       "updatedAt": "2026-09-04T20:25:51.967Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-04T20:25:51.967Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -2613,12 +2773,12 @@
       "runId": "run_20260904152114_dd7f35",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-04T15:21:14.760Z",
       "updatedAt": "2026-09-04T15:43:47.307Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-04T15:43:47.307Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -2763,12 +2923,12 @@
       "runId": "run_20260904100633_888ba3",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-04T10:06:33.269Z",
       "updatedAt": "2026-09-04T10:26:19.243Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-04T10:26:19.243Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -2913,12 +3073,12 @@
       "runId": "run_20260904014833_f085d1",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-04T01:48:33.243Z",
       "updatedAt": "2026-09-04T02:04:18.169Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-04T02:04:18.169Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -3063,12 +3223,12 @@
       "runId": "run_20260903201442_76f117",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-03T20:14:42.733Z",
       "updatedAt": "2026-09-03T20:28:18.946Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-03T20:28:18.946Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -3213,12 +3373,12 @@
       "runId": "run_20260903152454_6cded4",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-03T15:24:54.852Z",
       "updatedAt": "2026-09-03T15:44:08.917Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-03T15:44:08.917Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -3363,12 +3523,12 @@
       "runId": "run_20260903101759_0937fc",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-03T10:17:59.468Z",
       "updatedAt": "2026-09-03T10:37:01.096Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-03T10:37:01.096Z",
+      "error": "Run ended without recording an outcome",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -3494,12 +3654,12 @@
       "runId": "run_20260903015421_bd14e2",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-03T01:54:21.979Z",
       "updatedAt": "2026-09-03T02:10:48.207Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-03T02:10:48.207Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -3644,12 +3804,12 @@
       "runId": "run_20260902201408_c4e6d6",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-02T20:14:08.561Z",
       "updatedAt": "2026-09-02T20:54:53.593Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-02T20:54:53.593Z",
+      "error": "Quality gates blocked publication:\n  [review] The article does not provide any attribution for the statistics and benchmarks mentioned in the text. While there are no explicit statistics or benchmarks mentioned, it is still important to provide attribution for any data or research that is cited.",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -3775,12 +3935,12 @@
       "runId": "run_20260902153130_504545",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-02T15:31:30.756Z",
       "updatedAt": "2026-09-02T15:47:54.818Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-02T15:47:54.818Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -3925,12 +4085,12 @@
       "runId": "run_20260902101202_cd3db3",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-02T10:12:02.762Z",
       "updatedAt": "2026-09-02T10:39:56.042Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-02T10:39:56.042Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -4075,12 +4235,12 @@
       "runId": "run_20260902014807_54db20",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-02T01:48:07.833Z",
       "updatedAt": "2026-09-02T02:01:09.358Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-02T02:01:09.358Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -4225,12 +4385,12 @@
       "runId": "run_20260901201600_8ed9b5",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-01T20:16:00.286Z",
       "updatedAt": "2026-09-01T20:57:28.265Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-01T20:57:28.265Z",
+      "error": "Groq returned no message content",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -4356,12 +4516,12 @@
       "runId": "run_20260901154206_c2e446",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-01T15:42:06.238Z",
       "updatedAt": "2026-09-01T16:10:51.421Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-01T16:10:51.421Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -4506,12 +4666,12 @@
       "runId": "run_20260901104133_834b12",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-01T10:41:33.834Z",
       "updatedAt": "2026-09-01T10:53:40.860Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-01T10:53:40.860Z",
+      "error": "Quality gates blocked publication:\n  [fabrication] Percentage claim without a supporting citation",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -4637,12 +4797,12 @@
       "runId": "run_20260901022701_5a71aa",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-09-01T02:27:01.596Z",
       "updatedAt": "2026-09-01T02:48:56.683Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-09-01T02:48:56.683Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -4787,12 +4947,12 @@
       "runId": "run_20260831220836_0f5810",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-31T22:08:36.368Z",
       "updatedAt": "2026-08-31T22:08:46.017Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-31T22:08:46.017Z",
+      "error": "Groq API 400: {\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '1586112a-925c-48af-8631-7c815dbd749c': DEGRADED function cannot be invoked\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -4888,12 +5048,12 @@
       "runId": "run_20260831120255_15c05f",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-31T12:02:55.350Z",
       "updatedAt": "2026-08-31T12:36:21.625Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-31T12:36:21.625Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -5038,12 +5198,12 @@
       "runId": "run_20260831020648_46d74d",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-31T02:06:48.934Z",
       "updatedAt": "2026-08-31T02:30:59.852Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-31T02:30:59.852Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -5188,12 +5348,12 @@
       "runId": "run_20260831014233_5e0cbc",
       "mode": "dry-run",
       "trigger": "workflow_dispatch",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-31T01:42:33.257Z",
       "updatedAt": "2026-08-31T01:43:21.088Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-31T01:43:21.088Z",
+      "error": "Groq API 402: {\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -5289,12 +5449,12 @@
       "runId": "run_20260830201328_38ed62",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-30T20:13:28.531Z",
       "updatedAt": "2026-08-30T20:16:37.617Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-30T20:16:37.617Z",
+      "error": "Quality gates blocked publication:\n  [word_count] Article is 1185 words, below minimum 1200",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -5420,12 +5580,12 @@
       "runId": "run_20260830153930_271f96",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-30T15:39:30.227Z",
       "updatedAt": "2026-08-30T15:44:03.929Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-30T15:44:03.929Z",
+      "error": "Quality gates blocked publication:\n  [word_count] Article is 1132 words, below minimum 1200\n  [review] The example configuration code in YAML and JSON may not be accurate or up-to-date, and could potentially cause errors or security vulnerabilities if used in production.",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -5551,12 +5711,12 @@
       "runId": "run_20260830105140_e6d99b",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-30T10:51:40.723Z",
       "updatedAt": "2026-08-30T10:55:02.054Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-30T10:55:02.054Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -5701,12 +5861,12 @@
       "runId": "run_20260830021105_afb0f6",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-30T02:11:05.814Z",
       "updatedAt": "2026-08-30T02:13:35.330Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-30T02:13:35.330Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -5851,12 +6011,12 @@
       "runId": "run_20260829200711_aea07b",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-29T20:07:11.074Z",
       "updatedAt": "2026-08-29T20:17:01.320Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-29T20:17:01.320Z",
+      "error": "git push failed: To https://github.com/UP2CLOUD/up2cloud.github.io\n ! [rejected]        automation/blog-2026-08-29-cross-cloud-workload-identity-federation -> automation/blog-2026-08-29-cross-cloud-workload-identity-federation (non-fast-forward)\nerror: failed to push some refs to 'https://github.com/UP2CLOUD/up2cloud.github.io'\nhint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the remote changes,\nhint: use 'git pull' before pushing",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -6001,12 +6161,12 @@
       "runId": "run_20260829155316_61d836",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-29T15:53:16.215Z",
       "updatedAt": "2026-08-29T15:56:06.583Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-29T15:56:06.583Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -6151,12 +6311,12 @@
       "runId": "run_20260829152233_9b88e8",
       "mode": "review",
       "trigger": "workflow_dispatch",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-29T15:22:33.989Z",
       "updatedAt": "2026-08-29T15:35:49.811Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-29T15:35:49.811Z",
+      "error": "GitHub API POST /repos/UP2CLOUD/up2cloud.github.io/pulls → 403: {\"message\":\"GitHub Actions is not permitted to create or approve pull requests.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -6301,12 +6461,12 @@
       "runId": "run_20260829122417_494852",
       "mode": "review",
       "trigger": "workflow_dispatch",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-29T12:24:17.257Z",
       "updatedAt": "2026-08-29T12:42:22.712Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-29T12:42:22.712Z",
+      "error": "Quality gates blocked publication:\n  [review] In 'Configuration walkthrough' the article states 'Every one of these six resources handles only its half of the problem,' but the three Terraform snippets actually contain ten resource blocks (AWS: aws_nat_gateway, aws_route, aws_vpc_endpoint = 3; Azure: azurerm_nat_gateway, azurerm_subnet_nat_gateway_association, azurerm_private_endpoint = 3; GCP: google_compute_router, google_compute_router_nat, google_compute_address, google_compute_forwarding_rule = 4). The count is simply wrong and contradicts the article's own code.\n  [review] The AWS section claims 'AWS's NAT gateway documentation now also covers regional NAT gateways, which expand automatically across AZs rather than requiring you to provision and route to a gateway in every zone by ha",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -6432,12 +6592,12 @@
       "runId": "run_20260829115435_d32835",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-29T11:54:35.287Z",
       "updatedAt": "2026-08-29T11:57:31.669Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-29T11:57:31.669Z",
+      "error": "git fetch failed: remote: Duplicate header: \"Authorization\"\nfatal: unable to access 'https://github.com/UP2CLOUD/up2cloud.github.io/': The requested URL returned error: 400",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -6582,12 +6742,12 @@
       "runId": "run_20260829081505_79b526",
       "mode": "review",
       "trigger": "workflow_dispatch",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-29T08:15:05.347Z",
       "updatedAt": "2026-08-29T08:24:29.250Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-29T08:24:29.250Z",
+      "error": "git fetch failed: remote: Duplicate header: \"Authorization\"\nfatal: unable to access 'https://github.com/UP2CLOUD/up2cloud.github.io/': The requested URL returned error: 400",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -6732,12 +6892,12 @@
       "runId": "run_20260829073548_c6133c",
       "mode": "review",
       "trigger": "workflow_dispatch",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-29T07:35:48.146Z",
       "updatedAt": "2026-08-29T08:10:39.062Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-29T08:10:39.062Z",
+      "error": "git fetch failed: Command failed: git -c http.https://github.com/.extraheader=Authorization: Basic eC1hY2Nlc3MtdG9rZW46Z2hzXzE1MzY4X2V5SmhiR2NpT2lKRlV6STFOaUlzSW5SNWNDSTZJa3BYVkNKOS5leUpoZFdRaU9pSmhkWFJvYm1RaUxDSmpkSGdpT2lKVGFIaG5SMWxxUnkwMU1IUTVYMmxUYmt0cWMxaEpaV2xyV214cFFscEdUR1J5UjJWVVZWOVZNMWQ2WVVwT1pUbFVVbDlKWm01Vklpd2laWGh3SWpveE56ZzNPVGt5TlRNMkxDSnBZWFFpT2pFM09EYzVPRGc1TXpZc0ltbHpjeUk2SW1kcGRHaDFZaUlzSW1wMGFTSTZJalU1WTJVM04yUmhMVFZrTnpJdE5EYzRNeTA0TVdGaUxXRTFPRE0yT0RjNE1XTTRZeUlzSW5abGNpSTZNMzAuSm11Y3Rrb3dSMGwxRjRQQm5HNkg4Rkd1Y0kyRHV6WlVQVTNBbi02N21NTUhYdHl1R1BPU3F0VzlidHEyVEM1MnlzN2lpSzBhdDcxUnMzdy1DVk9ZQ3c= fetch origin main",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -6882,12 +7042,12 @@
       "runId": "run_20260829045549_9aa8ce",
       "mode": "review",
       "trigger": "workflow_dispatch",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-29T04:55:49.969Z",
       "updatedAt": "2026-08-29T05:08:52.728Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-29T05:08:52.728Z",
+      "error": "Groq API 402: {\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -7013,12 +7173,12 @@
       "runId": "run_20260829032232_34e36f",
       "mode": "review",
       "trigger": "workflow_dispatch",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-29T03:22:32.994Z",
       "updatedAt": "2026-08-29T03:23:12.251Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-29T03:23:12.251Z",
+      "error": "Groq API 402: {\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -7114,12 +7274,12 @@
       "runId": "run_20260829011606_c83766",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-29T01:16:06.531Z",
       "updatedAt": "2026-08-29T01:16:55.608Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-29T01:16:55.608Z",
+      "error": "Groq API 402: {\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -7215,12 +7375,12 @@
       "runId": "run_20260829002212_c56b09",
       "mode": "review",
       "trigger": "workflow_dispatch",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-29T00:22:12.520Z",
       "updatedAt": "2026-08-29T00:22:52.408Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-29T00:22:52.408Z",
+      "error": "Groq API 402: {\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -7316,12 +7476,12 @@
       "runId": "run_20260828223421_7086e7",
       "mode": "review",
       "trigger": "workflow_dispatch",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-28T22:34:21.497Z",
       "updatedAt": "2026-08-28T22:35:01.468Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-28T22:35:01.468Z",
+      "error": "Groq API 402: {\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -7417,12 +7577,12 @@
       "runId": "run_20260828214120_cba94b",
       "mode": "review",
       "trigger": "workflow_dispatch",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-28T21:41:20.310Z",
       "updatedAt": "2026-08-28T21:41:59.016Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-28T21:41:59.016Z",
+      "error": "Groq API 402: {\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -7518,12 +7678,12 @@
       "runId": "run_20260828213530_dda417",
       "mode": "review",
       "trigger": "workflow_dispatch",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-28T21:35:30.053Z",
       "updatedAt": "2026-08-28T21:35:30.331Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-28T21:35:30.331Z",
+      "error": "Groq API 404: {\"error\":{\"message\":\"This model is unavailable for free. The paid version is available now - use this slug instead: meta-llama/llama-3.3-70b-instruct\",\"code\":404},\"user_id\":\"user_3DU5VSBvUGcaj6QfGzy8b5FDiIV\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -7619,12 +7779,12 @@
       "runId": "run_20260828212229_9f45c9",
       "mode": "review",
       "trigger": "workflow_dispatch",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-28T21:22:29.142Z",
       "updatedAt": "2026-08-28T21:22:50.347Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-28T21:22:50.347Z",
+      "error": "Groq API 402: {\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -7720,12 +7880,12 @@
       "runId": "run_20260828182222_01bc13",
       "mode": "review",
       "trigger": "workflow_dispatch",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-28T18:22:22.399Z",
       "updatedAt": "2026-08-28T18:22:41.635Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-28T18:22:41.635Z",
+      "error": "Groq API 402: {\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -7821,12 +7981,12 @@
       "runId": "run_20260828174958_525d07",
       "mode": "draft",
       "trigger": "schedule",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-28T17:49:58.911Z",
       "updatedAt": "2026-08-28T17:50:16.254Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-28T17:50:16.254Z",
+      "error": "Groq API 402: {\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -7922,12 +8082,12 @@
       "runId": "run_20260828154016_46a776",
       "mode": "review",
       "trigger": "workflow_dispatch",
-      "status": "running",
+      "status": "failed",
       "topic": "cloud-platforms",
       "createdAt": "2026-08-28T15:40:16.484Z",
       "updatedAt": "2026-08-28T15:40:34.622Z",
-      "completedAt": null,
-      "error": null,
+      "completedAt": "2026-08-28T15:40:34.622Z",
+      "error": "Groq API 402: {\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}",
       "stages": {
         "select_topic": {
           "status": "succeeded",
@@ -7975,130 +8135,6 @@
           "startedAt": null,
           "completedAt": null,
           "error": null,
-          "output": null
-        },
-        "validate": {
-          "status": "pending",
-          "attempts": 0,
-          "startedAt": null,
-          "completedAt": null,
-          "error": null,
-          "output": null
-        },
-        "localize": {
-          "status": "pending",
-          "attempts": 0,
-          "startedAt": null,
-          "completedAt": null,
-          "error": null,
-          "output": null
-        },
-        "publish_blog": {
-          "status": "pending",
-          "attempts": 0,
-          "startedAt": null,
-          "completedAt": null,
-          "error": null,
-          "output": null
-        },
-        "verify_deployment": {
-          "status": "pending",
-          "attempts": 0,
-          "startedAt": null,
-          "completedAt": null,
-          "error": null,
-          "output": null
-        },
-        "publish_linkedin": {
-          "status": "pending",
-          "attempts": 0,
-          "startedAt": null,
-          "completedAt": null,
-          "error": null,
-          "output": null
-        }
-      }
-    },
-    {
-      "runId": "run_20260828152323_d40bd6",
-      "mode": "review",
-      "trigger": "workflow_dispatch",
-      "status": "running",
-      "topic": "cloud-platforms",
-      "createdAt": "2026-08-28T15:23:23.539Z",
-      "updatedAt": "2026-08-28T15:26:13.733Z",
-      "completedAt": null,
-      "error": null,
-      "stages": {
-        "select_topic": {
-          "status": "succeeded",
-          "attempts": 1,
-          "startedAt": "2026-08-28T15:23:23.546Z",
-          "completedAt": "2026-08-28T15:23:23.568Z",
-          "error": null,
-          "output": {
-            "keys": [
-              "domainId",
-              "domain",
-              "angle",
-              "selectionReason"
-            ],
-            "size": 658
-          }
-        },
-        "research": {
-          "status": "succeeded",
-          "attempts": 1,
-          "startedAt": "2026-08-28T15:23:23.576Z",
-          "completedAt": "2026-08-28T15:23:37.896Z",
-          "error": null,
-          "output": {
-            "keys": [
-              "sources",
-              "rejected",
-              "context",
-              "authoritativeCount"
-            ],
-            "size": 100090
-          }
-        },
-        "brief": {
-          "status": "succeeded",
-          "attempts": 1,
-          "startedAt": "2026-08-28T15:23:37.899Z",
-          "completedAt": "2026-08-28T15:23:45.411Z",
-          "error": null,
-          "output": {
-            "keys": [
-              "workingTitle",
-              "thesis",
-              "readerProblem",
-              "keyFacts",
-              "outOfScope"
-            ],
-            "size": 1170
-          }
-        },
-        "draft": {
-          "status": "succeeded",
-          "attempts": 1,
-          "startedAt": "2026-08-28T15:23:45.415Z",
-          "completedAt": "2026-08-28T15:25:58.431Z",
-          "error": null,
-          "output": {
-            "keys": [
-              "outline",
-              "body"
-            ],
-            "size": 18513
-          }
-        },
-        "review": {
-          "status": "failed",
-          "attempts": 1,
-          "startedAt": "2026-08-28T15:25:58.435Z",
-          "completedAt": "2026-08-28T15:26:13.733Z",
-          "error": "Model JSON failed schema validation: findings must be an array",
           "output": null
         },
         "validate": {
